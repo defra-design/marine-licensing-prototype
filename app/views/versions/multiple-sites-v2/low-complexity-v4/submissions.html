@@ -4,8 +4,8 @@
 
 {% block head %}
   {{ super() }}
-  {% if bothRoles %}
-  {% include "versions/multiple-sites-v2/consultation-v2/includes/wide-layout-styles.html" %}
+  {% if submissionsWide %}
+  {% include "versions/multiple-sites-v2/consultation-v3/includes/wide-layout-styles.html" %}
   {% endif %}
   <style>
   /* ------------------------------------------------------------------
@@ -47,6 +47,9 @@
 
 {% block bodyEnd %}
   {{ super() }}
+  {% if not bothRoles %}
+  {% include "versions/multiple-sites-v2/low-complexity-v4/includes/submissions-version-switcher.html" %}
+  {% endif %}
   {% if isOrganisation and not noSubmissions %}
   {# Pulls in MOJ's FilterToggleButton itself - see the notes in the file. #}
   <script src="/public/javascripts/lcml-v4-projects-filter.js"></script>
@@ -62,9 +65,11 @@
 {% set isOrganisation = data['user_type'] === 'organisation' or bothRoles %}
 
 <!-- Set a variable to identify this specific page -->
-{# In the consultation journey, the same width as the consultations page:
-   wide unless the tray has it on standard width #}
-{% set currentPageId = "consultation-full-width" if bothRoles and consultationWide else "low-complexity-projects" %}
+{# Up to 1920px wide, as on the consultation v3 consultations page, unless
+   the tray has it on the narrower width (1280px). In the consultation v2
+   journey, the same width as its consultations page, from its own tray. #}
+{% set submissionsWide = consultationWide if bothRoles else data['submissions-width'] !== 'narrower' %}
+{% set currentPageId = "consultation-full-width" if submissionsWide else "low-complexity-projects" %}
 
 {% block header %}
 {% from "versions/multiple-sites-v2/low-complexity-v4/includes/service-navigation.html" import lcmlV4Header with context %}
@@ -285,6 +290,27 @@ Submissions
 					</td>
 				</tr>
 				{% endif %}
+
+				{# Dart estuary navigation buoy replacement: opens the split View
+				   details page for applicants. Withdraw goes nowhere. #}
+				<tr class="govuk-table__row" data-creator="jon-doe" data-project-name="Dart estuary navigation buoy replacement" data-type="Marine licence application" data-reference="MLA-10029" data-status="Consultation" id="project-dart">
+					<th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Dart estuary navigation buoy replacement</th>
+					<td class="govuk-table__cell">Marine licence application</td>
+					<td class="govuk-table__cell" data-sort-value="MLA-10029">MLA/2026/10029</td>
+					<td class="govuk-table__cell" data-sort-value="02">
+						{{ govukTag({
+							text: "Consultation",
+							classes: "govuk-tag--purple"
+						}) }}
+					</td>
+					<td class="govuk-table__cell" data-sort-value="{{ -16 | daysFromTodaySort }}">{{ -16 | daysFromTodayShort }}</td>
+					{% if isOrganisation %}
+					<td class="govuk-table__cell">Sam Evans</td>
+					{% endif %}
+					<td class="govuk-table__cell">
+						<a href="view-details/dart-estuary-navigation-buoy-replacement" class="govuk-link--no-visited-state govuk-!-margin-right-4">View details</a> <a href="#" class="govuk-link--no-visited-state">Withdraw</a>
+					</td>
+				</tr>
 
 				{# Hidden in the user testing journeys – transfer is being redesigned, so
 				   this row would only be a distraction. #}

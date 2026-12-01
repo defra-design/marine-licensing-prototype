@@ -32,7 +32,9 @@
     {% if data['organisation-name'] %}
         {% include "../../includes/organisation-switcher.html" %}
     {% endif %}
+    {% if not hideBackLink %}
     <a class="govuk-back-link govuk-link--no-visited-state" href="javascript:history.back()">Back</a>
+    {% endif %}
 {% endblock %}
 
 {% block pageTitle %}
