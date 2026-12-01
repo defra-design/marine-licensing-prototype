@@ -189,6 +189,24 @@ module.exports = function (router) {
     next();
   });
 
+  // Dawlish View details: no back link when they arrive from signing in
+  // from an email, as there is nowhere in the service to go back to. Going
+  // into a task (withholding information, site notice) and back keeps it
+  // hidden. Arriving from anywhere else shows it again.
+  router.get(`/versions/${version}/${section}/view-details/dawlish-harbour-pontoon`, function (req, res, next) {
+    const key = 'dawlish-view-details-from-sign-in';
+    let from;
+    try { from = new URL(req.get('Referer')); } catch (e) { from = null; }
+    const path = from && from.hostname === req.hostname ? from.pathname : '';
+    if (path.includes('/emails/sign-in-')) {
+      req.session.data[key] = true;
+    } else if (!/\/(withhold-information|site-notice)\//.test(path) && path !== req.path) {
+      delete req.session.data[key];
+    }
+    res.locals.hideBackLink = Boolean(req.session.data[key]);
+    next();
+  });
+
   // Dawlish was renamed from Dawlish sea defence extension – keep the old
   // address working.
   router.get(`/versions/${version}/${section}/view-details/dawlish-sea-defence-extension`, function (req, res) {

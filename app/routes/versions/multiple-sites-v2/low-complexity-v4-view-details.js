@@ -92,16 +92,22 @@ module.exports = function (router) {
   // it back to the split pages.
   const APPVIEW_KEY = 'view-details-appview';
 
-  // Back goes to wherever they came from before the View details pages,
-  // so moving between the pages does not make Back go round them
+  // Back to submissions when they came from Submissions. No back link
+  // when they came from anywhere else, such as an email, signing in or the
+  // index page. Moving between the pages keeps whichever it was, so Back
+  // does not go round them.
   function backLink(req) {
-    const key = 'view-details-dart-back';
+    const key = 'view-details-dart-from-submissions';
     let from;
     try { from = new URL(req.get('Referer')); } catch (e) { from = null; }
-    if (from && from.hostname === req.hostname && !from.pathname.startsWith(base)) {
-      req.session.data[key] = from.pathname + from.search;
+    const path = from && from.hostname === req.hostname ? from.pathname : '';
+    if (path === `/versions/${version}/low-complexity-v4/submissions`) {
+      req.session.data[key] = true;
+    } else if (!path.startsWith(base)) {
+      delete req.session.data[key];
     }
-    return req.session.data[key] || 'javascript:history.back()';
+    if (!req.session.data[key]) return null;
+    return { href: `/versions/${version}/low-complexity-v4/submissions`, text: 'Back to submissions' };
   }
 
   function render(req, res, slug) {

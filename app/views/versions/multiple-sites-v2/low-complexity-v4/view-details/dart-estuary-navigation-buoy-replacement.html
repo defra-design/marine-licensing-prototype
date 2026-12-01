@@ -27,7 +27,9 @@
     {% if data['organisation-name'] %}
         {% include "../../includes/organisation-switcher.html" %}
     {% endif %}
-    <a class="govuk-back-link govuk-link--no-visited-state" href="{{ backLink }}" style="margin-bottom: 0;">Back</a>
+    {% if backLink %}
+    <a class="govuk-back-link govuk-link--no-visited-state" href="{{ backLink.href }}" style="margin-bottom: 0;">{{ backLink.text }}</a>
+    {% endif %}
 {% endblock %}
 
 {% block pageTitle %}
