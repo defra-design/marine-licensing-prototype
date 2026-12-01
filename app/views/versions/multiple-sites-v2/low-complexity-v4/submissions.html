@@ -286,6 +286,27 @@ Submissions
 				</tr>
 				{% endif %}
 
+				{# Dart estuary navigation buoy replacement: opens the split View
+				   details page for applicants. Withdraw goes nowhere. #}
+				<tr class="govuk-table__row" data-creator="jon-doe" data-project-name="Dart estuary navigation buoy replacement" data-type="Marine licence application" data-reference="MLA-10029" data-status="Consultation" id="project-dart">
+					<th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Dart estuary navigation buoy replacement</th>
+					<td class="govuk-table__cell">Marine licence application</td>
+					<td class="govuk-table__cell" data-sort-value="MLA-10029">MLA/2026/10029</td>
+					<td class="govuk-table__cell" data-sort-value="02">
+						{{ govukTag({
+							text: "Consultation",
+							classes: "govuk-tag--purple"
+						}) }}
+					</td>
+					<td class="govuk-table__cell" data-sort-value="{{ -16 | daysFromTodaySort }}">{{ -16 | daysFromTodayShort }}</td>
+					{% if isOrganisation %}
+					<td class="govuk-table__cell">Sam Evans</td>
+					{% endif %}
+					<td class="govuk-table__cell">
+						<a href="view-details/dart-estuary-navigation-buoy-replacement" class="govuk-link--no-visited-state govuk-!-margin-right-4">View details</a> <a href="#" class="govuk-link--no-visited-state">Withdraw</a>
+					</td>
+				</tr>
+
 				{# Hidden in the user testing journeys – transfer is being redesigned, so
 				   this row would only be a distraction. #}
 				{# Only shown once a transfer journey has been opened from the index page.
