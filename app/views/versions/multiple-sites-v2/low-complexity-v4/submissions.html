@@ -4,8 +4,8 @@
 
 {% block head %}
   {{ super() }}
-  {% if bothRoles %}
-  {% include "versions/multiple-sites-v2/consultation-v2/includes/wide-layout-styles.html" %}
+  {% if submissionsWide %}
+  {% include "versions/multiple-sites-v2/consultation-v3/includes/wide-layout-styles.html" %}
   {% endif %}
   <style>
   /* ------------------------------------------------------------------
@@ -47,6 +47,9 @@
 
 {% block bodyEnd %}
   {{ super() }}
+  {% if not bothRoles %}
+  {% include "versions/multiple-sites-v2/low-complexity-v4/includes/submissions-version-switcher.html" %}
+  {% endif %}
   {% if isOrganisation and not noSubmissions %}
   {# Pulls in MOJ's FilterToggleButton itself - see the notes in the file. #}
   <script src="/public/javascripts/lcml-v4-projects-filter.js"></script>
@@ -62,9 +65,11 @@
 {% set isOrganisation = data['user_type'] === 'organisation' or bothRoles %}
 
 <!-- Set a variable to identify this specific page -->
-{# In the consultation journey, the same width as the consultations page:
-   wide unless the tray has it on standard width #}
-{% set currentPageId = "consultation-full-width" if bothRoles and consultationWide else "low-complexity-projects" %}
+{# Up to 1920px wide, as on the consultation v3 consultations page, unless
+   the tray has it on the narrower width (1280px). In the consultation v2
+   journey, the same width as its consultations page, from its own tray. #}
+{% set submissionsWide = consultationWide if bothRoles else data['submissions-width'] !== 'narrower' %}
+{% set currentPageId = "consultation-full-width" if submissionsWide else "low-complexity-projects" %}
 
 {% block header %}
 {% from "versions/multiple-sites-v2/low-complexity-v4/includes/service-navigation.html" import lcmlV4Header with context %}
