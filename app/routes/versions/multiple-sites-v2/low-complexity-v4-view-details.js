@@ -137,4 +137,32 @@ module.exports = function (router) {
       render(req, res, page.slug);
     });
   });
+
+  // The public View details page (view-details-pontoon-public), split into
+  // the same pages as the applicant's, less the two only the applicant
+  // sees (Fees and Publishing). Only linked from the index page, so it has
+  // no back link and no tray.
+  const publicBase = `/versions/${version}/${section}/view-details/view-details-pontoon-public-split`;
+  const PUBLIC_PAGES = SUBNAV_PAGES.filter(page => !['fee-and-invoicing', 'sharing'].includes(page.slug));
+
+  function renderPublic(req, res, slug) {
+    const pages = PUBLIC_PAGES.map((page, i) => Object.assign({}, page, {
+      href: i === 0 ? publicBase : `${publicBase}/${page.slug}`,
+      active: page.slug === slug
+    }));
+    res.render(`versions/${version}/${section}/view-details/view-details-pontoon-public-split`, {
+      pages,
+      current: PUBLIC_PAGES.find(page => page.slug === slug)
+    });
+  }
+
+  router.get(publicBase, function (req, res) {
+    renderPublic(req, res, 'overview');
+  });
+
+  PUBLIC_PAGES.slice(1).forEach(page => {
+    router.get(`${publicBase}/${page.slug}`, function (req, res) {
+      renderPublic(req, res, page.slug);
+    });
+  });
 };
