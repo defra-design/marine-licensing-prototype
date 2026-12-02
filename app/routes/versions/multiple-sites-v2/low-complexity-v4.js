@@ -85,7 +85,7 @@ module.exports = function (router) {
       // Dawlish only shows on Submissions once a Dawlish scenario has been
       // opened (its emails, tasks or view details) or a user testing journey
       // is running, so the general /index links do not show it.
-      if (/\/(emails\/(inbox-)?(withhold-information|site-notice(-resubmit)?)$|withhold-information\/|site-notice\/|view-details\/dawlish-)/.test(req.path)) {
+      if (/\/(emails\/(inbox-)?(withhold-information|site-notice(-resubmit)?|consultation-summary)$|withhold-information\/|site-notice\/|consultation-summary\/|view-details\/dawlish-)/.test(req.path)) {
         req.session.data['dawlish-active'] = true;
         if (res.locals.data) {
           res.locals.data['dawlish-active'] = true;
@@ -135,6 +135,11 @@ module.exports = function (router) {
       //
       // site-notice-resubmit comes after the site notice evidence has been
       // sent and the case officer has rejected some of the photographs.
+      //
+      // consultation-summary comes once consultation has closed and the case
+      // officer has sent the applicant a summary of the advice and public
+      // comments. Responding is optional, so the task is done once they have
+      // responded or the deadline has passed.
       const stage = req.session.data['dawlish-stage'] || 'withhold';
       req.session.data['dawlish-stage'] = stage;
 
@@ -143,11 +148,16 @@ module.exports = function (router) {
         stageTaskDone = Boolean(req.session.data['site-notice-sent']);
       } else if (stage === 'site-notice-resubmit') {
         stageTaskDone = Boolean(req.session.data['site-notice-resubmit-sent']);
+      } else if (stage === 'consultation-summary') {
+        stageTaskDone = Boolean(req.session.data['consultation-summary-responded']) ||
+          (parseInt(req.session.data['consultation-summary-sent-days-ago'], 10) || 0) > CONSULTATION_SUMMARY_DAYS_TO_COMMENT;
       }
 
       // Reading the withholding information notification puts the application
       // back to Assessment in progress. Once site notice evidence is in (first time or
-      // resubmitted) the application moves on to consultation instead.
+      // resubmitted) the application moves on to consultation instead. After
+      // the consultation summary, consultation is over and the case officer
+      // is making a decision, so it goes back to Assessment in progress.
       //
       // In user testing journey 4 (reject) Dawlish is not part of the scenario,
       // so it shows as being assessed with nothing for the applicant to do.
@@ -157,7 +167,7 @@ module.exports = function (router) {
       } else if (req.session.data['ut'] === '4') {
         dawlishStatus = 'Assessment in progress';
       } else if (stageTaskDone) {
-        dawlishStatus = stage === 'withhold' ? 'Assessment in progress' : 'Consultation';
+        dawlishStatus = ['withhold', 'consultation-summary'].includes(stage) ? 'Assessment in progress' : 'Consultation';
       }
 
       // Submissions sorts on this, not the tag text: attention first, then
@@ -191,7 +201,8 @@ module.exports = function (router) {
 
   // Dawlish View details: no back link when they arrive from signing in
   // from an email, as there is nowhere in the service to go back to. Going
-  // into a task (withholding information, site notice) and back keeps it
+  // into a task (withholding information, site notice, consultation
+  // summary) and back keeps it
   // hidden. Arriving from anywhere else shows it again.
   router.get(`/versions/${version}/${section}/view-details/dawlish-harbour-pontoon`, function (req, res, next) {
     const key = 'dawlish-view-details-from-sign-in';
@@ -200,7 +211,7 @@ module.exports = function (router) {
     const path = from && from.hostname === req.hostname ? from.pathname : '';
     if (path.includes('/emails/sign-in-')) {
       req.session.data[key] = true;
-    } else if (!/\/(withhold-information|site-notice)\//.test(path) && path !== req.path) {
+    } else if (!/\/(withhold-information|site-notice|consultation-summary)\//.test(path) && path !== req.path) {
       delete req.session.data[key];
     }
     res.locals.hideBackLink = Boolean(req.session.data[key]);
@@ -216,6 +227,10 @@ module.exports = function (router) {
   // Clears the site notice tasks back to their starting state. Every Notify
   // email entry point calls this so each demo starts from a clean task list.
   // The stage itself is set by the entry point, not here.
+  // How many days the applicant has to comment on the consultation summary,
+  // counted from the day it was sent.
+  const CONSULTATION_SUMMARY_DAYS_TO_COMMENT = 7;
+
   function resetSiteNotice(req) {
     delete req.session.data['site-notice-locations'];
     delete req.session.data['site-notice-sent'];
@@ -2357,6 +2372,164 @@ module.exports = function (router) {
       }
 
       req.session.data['site-notice-resubmit-sent'] = true;
+      res.redirect('../view-details/dawlish-harbour-pontoon');
+    });
+
+    ///////////////////////////////////////////
+    // Consultation summary journey
+    ///////////////////////////////////////////
+
+    // Once consultation has closed the case officer writes a summary of the
+    // advice and public comments for the applicant in MAS. Marking that task
+    // complete sends it. The applicant can read it and, if they want to,
+    // comment on it before the deadline. Afterwards the page is a read-only
+    // record of the summary and their response.
+    //
+    // The summary comes from MAS as plain text, so it is held here as
+    // paragraphs with no other formatting.
+    //
+    // The first 4 consultees are consulted on every LCML case. Natural
+    // England and the Royal Yachting Association are 2 of the consultees
+    // brought in when the case needs them: here, birds that spend the winter
+    // nearby and recreational boating in the harbour.
+    const CONSULTATION_SUMMARY_CONSULTEES = [
+      'Environment Agency',
+      'MMO coastal office, Plymouth',
+      'Maritime and Coastguard Agency',
+      'Devon and Severn Inshore Fisheries and Conservation Authority',
+      'Natural England',
+      'Royal Yachting Association',
+      'Members of the public, through the public register and your site notice'
+    ];
+
+    const CONSULTATION_SUMMARY_TEXT = [
+      'We asked 6 organisations for advice about your application. We also published it on the public register and you displayed a site notice at the harbour, so members of the public could comment. This summary explains what we were told and what we will do about it.',
+      'The Environment Agency did not object. They checked whether the pontoon could affect water quality in the harbour and found it would not. They asked that no paint, cleaning products or wash water from looking after the pontoon gets into the harbour. We will make this a condition of your licence.',
+      'Our coastal office in Plymouth told us that small fishing boats use the harbour and land their catch at the fishing quay. The pontoon will not block access to the quay. They suggested you agree the installation dates with the Harbour Master before work starts, so the work does not get in the way of boats using the harbour. We will make this a condition of your licence.',
+      'The Maritime and Coastguard Agency did not object. They asked that the pontoon is lit at night and clearly marked, so that other boats can see it. We will make this a condition of your licence.',
+      'Devon and Severn Inshore Fisheries and Conservation Authority had no concerns. There are no fishing restrictions or shellfish beds where the pontoon will go.',
+      'Natural England told us the pontoon is unlikely to affect Dawlish Warren Special Area of Conservation or the Exe Estuary Special Protection Area. This is because it is small, it floats, and the harbour basin is already busy with boats. They advised that installation work should not take place between October and March, when birds that spend the winter here use the area. Your plan to work between April and September already avoids this. We will make it a condition of your licence.',
+      'The Royal Yachting Association supported your application, as it gives paddleboarders and kayakers a safer place to launch than the shared slipway. They asked that people launching from the pontoon keep clear of the harbour entrance. We suggest you include this in the safety briefing you give your customers. We will not make it a condition of your licence.',
+      'We received 7 comments from members of the public. 5 raised concerns and 2 supported your application.',
+      '3 people, including residents of the flats that overlook the harbour, were worried about noise while the pontoon is being installed. Installation will take about 6 weeks, mostly on weekdays between 8am and 5pm. We think this is reasonable. We will limit any Saturday work to between 8am and 1pm.',
+      '2 people were worried that your customers would make it harder to park near the harbour. Parking on land is a matter for Teignbridge District Council, so we cannot take it into account when we decide on your application.',
+      '2 people, including a member of the local sailing club, were worried that the pontoon, or people launching from it, could block access to the slipway. Our coastal office and the Royal Yachting Association both told us the pontoon is far enough from the slipway not to get in the way. We do not plan to do anything more about this.',
+      '2 people supported your application because it gives paddleboarders and kayakers a safer place to launch, away from boats using the slipway.',
+      'We will take any comments you send us into account when we make our decision on your application.'
+    ];
+
+    const CONSULTATION_SUMMARY_EXAMPLE_COMMENTS = 'We are happy to agree the installation dates with the Harbour Master and to limit Saturday work to the morning. On lighting, we would like to use solar-powered lights so that we do not need to run a cable along the harbour wall. Can you confirm this would meet the condition?';
+
+    // A date some days back, in the same format as the other Dawlish dates.
+    function consultationSummaryDate(daysFromToday) {
+      return siteNoticeDate(siteNoticeDateParts(-daysFromToday));
+    }
+
+    // Puts the application where the demo needs it: the site notice evidence
+    // sent well before, and the summary sent some days
+    // ago (0 is today). Every Notify email and index state link starts here.
+    function consultationSummarySeed(req, sentDaysAgo) {
+      resetSiteNotice(req);
+      delete req.session.data['withdrawn-dawlish'];
+      req.session.data['dawlish-stage'] = 'consultation-summary';
+      // The applicant agreed to share everything publicly, so there was no
+      // withholding information notification on this application.
+      delete req.session.data['withhold-information-read'];
+      req.session.data['site-notice-locations'] = [Object.assign({
+        name: 'Dawlish notice board',
+        closeup: 'Dawlish-notice-close-up.jpg',
+        position: 'Dawlish-notice-surroundings.jpg'
+      }, siteNoticeDateParts(sentDaysAgo + 40))];
+      req.session.data['site-notice-sent'] = true;
+      req.session.data['site-notice-sent-date'] = siteNoticeDate(siteNoticeDateParts(sentDaysAgo + 38));
+      req.session.data['consultation-summary-sent-days-ago'] = sentDaysAgo;
+      delete req.session.data['consultation-summary-responded'];
+      delete req.session.data['consultation-summary-response-date'];
+      delete req.session.data['consultation-summary-comment'];
+      delete req.session.data['consultation-summary-comments'];
+    }
+
+    function renderConsultationSummary(req, res, errors) {
+      const sentDaysAgo = parseInt(req.session.data['consultation-summary-sent-days-ago'], 10) || 0;
+      const responded = Boolean(req.session.data['consultation-summary-responded']);
+
+      res.render(`versions/${version}/${section}/consultation-summary/summary`, {
+        consultees: CONSULTATION_SUMMARY_CONSULTEES,
+        summary: CONSULTATION_SUMMARY_TEXT,
+        sentDate: consultationSummaryDate(-sentDaysAgo),
+        deadline: consultationSummaryDate(CONSULTATION_SUMMARY_DAYS_TO_COMMENT - sentDaysAgo),
+        responded: responded,
+        // The kit copies the session into data before this route runs, so
+        // anything the ?response= links seed has to be passed in directly.
+        comment: req.session.data['consultation-summary-comment'],
+        comments: req.session.data['consultation-summary-comments'],
+        responseDate: req.session.data['consultation-summary-response-date'],
+        deadlinePassed: !responded && sentDaysAgo > CONSULTATION_SUMMARY_DAYS_TO_COMMENT,
+        errors: errors || {}
+      });
+    }
+
+    // Arriving from the Notify email resets the demo. The summary was sent
+    // today, so the deadline is a week away.
+    router.get(`/versions/${version}/${section}/emails/consultation-summary`, function (req, res) {
+      consultationSummarySeed(req, 0);
+      res.render(`versions/${version}/${section}/emails/consultation-summary`, {
+        deadline: consultationSummaryDate(CONSULTATION_SUMMARY_DAYS_TO_COMMENT)
+      });
+    });
+
+    // ?response=to-do | commented | no-comments | deadline-passed opens the
+    // summary in that state, for the index links. Without it the page shows
+    // wherever the demo has got to.
+    router.get(`/versions/${version}/${section}/consultation-summary/summary`, function (req, res) {
+      const response = req.query.response;
+      if (response === 'deadline-passed') {
+        consultationSummarySeed(req, CONSULTATION_SUMMARY_DAYS_TO_COMMENT + 3);
+      } else if (['to-do', 'commented', 'no-comments'].includes(response)) {
+        consultationSummarySeed(req, response === 'to-do' ? 0 : 2);
+      }
+
+      if (response === 'commented' || response === 'no-comments') {
+        req.session.data['consultation-summary-comment'] = response === 'commented' ? 'yes' : 'no';
+        if (response === 'commented') {
+          req.session.data['consultation-summary-comments'] = CONSULTATION_SUMMARY_EXAMPLE_COMMENTS;
+        }
+        req.session.data['consultation-summary-responded'] = true;
+        req.session.data['consultation-summary-response-date'] = consultationSummaryDate(0);
+      }
+
+      renderConsultationSummary(req, res);
+    });
+
+    router.post(`/versions/${version}/${section}/consultation-summary/summary-router`, function (req, res) {
+      // The page has no form once they have responded or the deadline has
+      // passed, so this is a backstop against a direct post.
+      const sentDaysAgo = parseInt(req.session.data['consultation-summary-sent-days-ago'], 10) || 0;
+      if (req.session.data['consultation-summary-responded'] || sentDaysAgo > CONSULTATION_SUMMARY_DAYS_TO_COMMENT) {
+        return res.redirect('summary');
+      }
+
+      const comment = req.session.data['consultation-summary-comment'];
+      const comments = (req.session.data['consultation-summary-comments'] || '').trim();
+      const errors = {};
+
+      if (comment !== 'yes' && comment !== 'no') {
+        errors.comment = 'Select yes if you want to comment on the consultation summary';
+      } else if (comment === 'yes' && !comments) {
+        errors.comments = 'Enter your comments';
+      } else if (comment === 'yes' && comments.length > 2000) {
+        errors.comments = 'Your comments must be 2,000 characters or less';
+      }
+
+      if (Object.keys(errors).length) {
+        return renderConsultationSummary(req, res, errors);
+      }
+
+      if (comment === 'no') {
+        delete req.session.data['consultation-summary-comments'];
+      }
+      req.session.data['consultation-summary-responded'] = true;
+      req.session.data['consultation-summary-response-date'] = consultationSummaryDate(0);
       res.redirect('../view-details/dawlish-harbour-pontoon');
     });
   }
