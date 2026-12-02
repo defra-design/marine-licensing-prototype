@@ -155,9 +155,9 @@ module.exports = function (router) {
 
       // Reading the withholding information notification puts the application
       // back to Assessment in progress. Once site notice evidence is in (first time or
-      // resubmitted) the application moves on to consultation instead. After
-      // the consultation summary, consultation is over and the case officer
-      // is making a decision, so it goes back to Assessment in progress.
+      // resubmitted) the application moves on to consultation instead. The
+      // consultation summary works the same way: once the applicant has
+      // responded, or the deadline has passed, it goes back to Consultation.
       //
       // In user testing journey 4 (reject) Dawlish is not part of the scenario,
       // so it shows as being assessed with nothing for the applicant to do.
@@ -167,7 +167,7 @@ module.exports = function (router) {
       } else if (req.session.data['ut'] === '4') {
         dawlishStatus = 'Assessment in progress';
       } else if (stageTaskDone) {
-        dawlishStatus = ['withhold', 'consultation-summary'].includes(stage) ? 'Assessment in progress' : 'Consultation';
+        dawlishStatus = stage === 'withhold' ? 'Assessment in progress' : 'Consultation';
       }
 
       // Submissions sorts on this, not the tag text: attention first, then
@@ -2459,8 +2459,6 @@ module.exports = function (router) {
         sentDate: consultationSummaryDate(-sentDaysAgo),
         deadline: consultationSummaryDate(CONSULTATION_SUMMARY_DAYS_TO_COMMENT - sentDaysAgo),
         responded: responded,
-        // The kit copies the session into data before this route runs, so
-        // anything the ?response= links seed has to be passed in directly.
         comment: req.session.data['consultation-summary-comment'],
         comments: req.session.data['consultation-summary-comments'],
         responseDate: req.session.data['consultation-summary-response-date'],
@@ -2478,10 +2476,10 @@ module.exports = function (router) {
       });
     });
 
-    // ?response=to-do | commented | no-comments | deadline-passed opens the
-    // summary in that state, for the index links. Without it the page shows
-    // wherever the demo has got to.
-    router.get(`/versions/${version}/${section}/consultation-summary/summary`, function (req, res) {
+    // ?response=to-do | commented | no-comments | deadline-passed puts the
+    // demo in that state and opens the application page, so the index links
+    // show the task and application statuses before going into the task.
+    router.get(`/versions/${version}/${section}/consultation-summary/state`, function (req, res) {
       const response = req.query.response;
       if (response === 'deadline-passed') {
         consultationSummarySeed(req, CONSULTATION_SUMMARY_DAYS_TO_COMMENT + 3);
@@ -2498,6 +2496,10 @@ module.exports = function (router) {
         req.session.data['consultation-summary-response-date'] = consultationSummaryDate(0);
       }
 
+      res.redirect('../view-details/dawlish-harbour-pontoon');
+    });
+
+    router.get(`/versions/${version}/${section}/consultation-summary/summary`, function (req, res) {
       renderConsultationSummary(req, res);
     });
 
