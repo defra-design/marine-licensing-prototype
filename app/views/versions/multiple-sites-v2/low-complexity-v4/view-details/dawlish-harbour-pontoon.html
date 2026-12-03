@@ -72,6 +72,10 @@
            Completed once they respond, or Closed if the 7 days to comment
            pass without a response.
 
+           In the information only version (consultation-summary-info) the
+           task is Consultation summary, Not yet read until they mark it as
+           read, as with withholding information.
+
            Which stage the application is at is set by whichever Notify email
            the applicant arrived on - see the middleware in the routes file.
 
@@ -119,11 +123,17 @@
             <li class="govuk-task-list__item govuk-task-list__item--with-link">
                 <div class="govuk-task-list__name-and-hint">
                     <a class="govuk-link govuk-task-list__link govuk-link--no-visited-state" href="../consultation-summary/summary" aria-describedby="consultation-summary-status">
-                        Respond to the consultation summary
+                        {% if data['consultation-summary-info'] %}Consultation summary{% else %}Respond to the consultation summary{% endif %}
                     </a>
                 </div>
                 <div class="govuk-task-list__status" id="consultation-summary-status">
-                    {% if data['consultation-summary-responded'] %}
+                    {% if data['consultation-summary-info'] %}
+                    {% if data['consultation-summary-read'] %}
+                    Read
+                    {% else %}
+                    <strong class="govuk-tag govuk-tag--red">Not yet read</strong>
+                    {% endif %}
+                    {% elif data['consultation-summary-responded'] %}
                     Completed
                     {% elif data['consultation-summary-sent-days-ago'] > 7 %}
                     Closed
