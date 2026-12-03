@@ -4,7 +4,7 @@
   Email - Your marine licence application MLA/2026/10020 – consultation summary
 {% endblock %}
 
-{% set inboxHref = "inbox-consultation-summary" %}
+{% set inboxHref = "inbox-consultation-summary-info" if info else "inbox-consultation-summary" %}
 
 {% block header %}
   {% include "./_mail-chrome.html" %}
@@ -51,7 +51,11 @@ h2 {
 <p>Dear Sam Evans,</p>
 
 <p>The consultation on your application MLA/2026/10020 has closed. We have written a summary of the advice and comments we received, and what we will do about them.</p>
+{% if info %}
+<p>The summary is for your information. You do not need to respond to it.</p>
+{% else %}
 <p>You can comment on the summary until {{ deadline }}.</p>
+{% endif %}
 
 <p><a href="sign-in-consultation-summary">Sign in to read the summary</a></p>
 

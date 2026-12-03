@@ -85,7 +85,7 @@ module.exports = function (router) {
       // Dawlish only shows on Submissions once a Dawlish scenario has been
       // opened (its emails, tasks or view details) or a user testing journey
       // is running, so the general /index links do not show it.
-      if (/\/(emails\/(inbox-)?(withhold-information|site-notice(-resubmit)?|consultation-summary)$|withhold-information\/|site-notice\/|consultation-summary\/|view-details\/dawlish-)/.test(req.path)) {
+      if (/\/(emails\/(inbox-)?(withhold-information|site-notice(-resubmit)?|consultation-summary(-info)?)$|withhold-information\/|site-notice\/|consultation-summary\/|view-details\/dawlish-)/.test(req.path)) {
         req.session.data['dawlish-active'] = true;
         if (res.locals.data) {
           res.locals.data['dawlish-active'] = true;
@@ -139,7 +139,9 @@ module.exports = function (router) {
       // consultation-summary comes once consultation has closed and the case
       // officer has sent the applicant a summary of the advice and public
       // comments. Responding is optional, so the task is done once they have
-      // responded or the deadline has passed.
+      // responded or the deadline has passed. In the information only version
+      // (consultation-summary-info) there is nothing to respond to, so it is
+      // done once they mark it as read, as with withholding information.
       const stage = req.session.data['dawlish-stage'] || 'withhold';
       req.session.data['dawlish-stage'] = stage;
 
@@ -148,6 +150,8 @@ module.exports = function (router) {
         stageTaskDone = Boolean(req.session.data['site-notice-sent']);
       } else if (stage === 'site-notice-resubmit') {
         stageTaskDone = Boolean(req.session.data['site-notice-resubmit-sent']);
+      } else if (stage === 'consultation-summary' && req.session.data['consultation-summary-info']) {
+        stageTaskDone = Boolean(req.session.data['consultation-summary-read']);
       } else if (stage === 'consultation-summary') {
         stageTaskDone = Boolean(req.session.data['consultation-summary-responded']) ||
           (parseInt(req.session.data['consultation-summary-sent-days-ago'], 10) || 0) > CONSULTATION_SUMMARY_DAYS_TO_COMMENT;
@@ -2428,7 +2432,8 @@ module.exports = function (router) {
     // Puts the application where the demo needs it: the site notice evidence
     // sent well before, and the summary sent some days
     // ago (0 is today). Every Notify email and index state link starts here.
-    function consultationSummarySeed(req, sentDaysAgo) {
+    // info is the information only version, with nothing to respond to.
+    function consultationSummarySeed(req, sentDaysAgo, info) {
       resetSiteNotice(req);
       delete req.session.data['withdrawn-dawlish'];
       req.session.data['dawlish-stage'] = 'consultation-summary';
@@ -2447,15 +2452,28 @@ module.exports = function (router) {
       delete req.session.data['consultation-summary-response-date'];
       delete req.session.data['consultation-summary-comment'];
       delete req.session.data['consultation-summary-comments'];
+      delete req.session.data['consultation-summary-read'];
+      delete req.session.data['consultation-summary-read-date'];
+      if (info) {
+        req.session.data['consultation-summary-info'] = true;
+      } else {
+        delete req.session.data['consultation-summary-info'];
+      }
     }
 
     function renderConsultationSummary(req, res, errors) {
       const sentDaysAgo = parseInt(req.session.data['consultation-summary-sent-days-ago'], 10) || 0;
       const responded = Boolean(req.session.data['consultation-summary-responded']);
+      const info = Boolean(req.session.data['consultation-summary-info']);
 
       res.render(`versions/${version}/${section}/consultation-summary/summary`, {
         consultees: CONSULTATION_SUMMARY_CONSULTEES,
-        summary: CONSULTATION_SUMMARY_TEXT,
+        // The last paragraph asks for comments, so the information only
+        // version leaves it out
+        summary: info ? CONSULTATION_SUMMARY_TEXT.slice(0, -1) : CONSULTATION_SUMMARY_TEXT,
+        info: info,
+        read: Boolean(req.session.data['consultation-summary-read']),
+        readDate: req.session.data['consultation-summary-read-date'],
         sentDate: consultationSummaryDate(-sentDaysAgo),
         deadline: consultationSummaryDate(CONSULTATION_SUMMARY_DAYS_TO_COMMENT - sentDaysAgo),
         responded: responded,
@@ -2474,6 +2492,12 @@ module.exports = function (router) {
       res.render(`versions/${version}/${section}/emails/consultation-summary`, {
         deadline: consultationSummaryDate(CONSULTATION_SUMMARY_DAYS_TO_COMMENT)
       });
+    });
+
+    // The information only version of the email: nothing to respond to.
+    router.get(`/versions/${version}/${section}/emails/consultation-summary-info`, function (req, res) {
+      consultationSummarySeed(req, 0, true);
+      res.render(`versions/${version}/${section}/emails/consultation-summary`, { info: true });
     });
 
     // ?response=to-do | commented | no-comments | deadline-passed puts the
@@ -2501,6 +2525,15 @@ module.exports = function (router) {
 
     router.get(`/versions/${version}/${section}/consultation-summary/summary`, function (req, res) {
       renderConsultationSummary(req, res);
+    });
+
+    // Mark as read and continue, in the information only version
+    router.post(`/versions/${version}/${section}/consultation-summary/read-router`, function (req, res) {
+      if (!req.session.data['consultation-summary-read']) {
+        req.session.data['consultation-summary-read'] = true;
+        req.session.data['consultation-summary-read-date'] = consultationSummaryDate(0);
+      }
+      res.redirect('../view-details/dawlish-harbour-pontoon');
     });
 
     router.post(`/versions/${version}/${section}/consultation-summary/summary-router`, function (req, res) {

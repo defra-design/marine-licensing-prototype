@@ -14,9 +14,12 @@
 
   Once they have responded, or the deadline has passed, the page is a
   read-only record with no form.
+
+  info is the information only version: nothing to respond to, just Mark
+  as read and continue, as with the withholding information notification.
 #}
 {% set applicationReference = 'MLA/2026/10020' %}
-{% set canRespond = not responded and not deadlinePassed %}
+{% set canRespond = not info and not responded and not deadlinePassed %}
 
 {% block header %}
 {% from "versions/multiple-sites-v2/low-complexity-v4/includes/service-navigation.html" import lcmlV4Header with context %}
@@ -54,7 +57,11 @@
 
 		<h1 class="govuk-heading-l">Consultation summary</h1>
 
-		{% if responded %}
+		{% if info and read %}
+			{{ govukInsetText({
+				text: "This was marked as read on " + readDate + " by Sam Evans"
+			}) }}
+		{% elif responded %}
 			{{ govukInsetText({
 				text: "Your response was sent on " + responseDate + " by Sam Evans"
 			}) }}
@@ -64,7 +71,7 @@
 			}) }}
 		{% endif %}
 
-		<p class="govuk-body">We sent you this summary on {{ sentDate }}.{% if canRespond %} You can comment on it until {{ deadline }}.{% endif %}</p>
+		<p class="govuk-body">We sent you this summary on {{ sentDate }}.{% if canRespond %} You can comment on it until {{ deadline }}.{% elif info %} It is for your information. You do not need to respond to it.{% endif %}</p>
 
 		<h2 class="govuk-heading-m">Who we consulted</h2>
 
@@ -80,7 +87,17 @@
 		<p class="govuk-body">{{ paragraph }}</p>
 		{% endfor %}
 
-		{% if responded %}
+		{% if info %}
+
+		{% if not read %}
+		<form action="read-router" method="post" novalidate>
+			{{ govukButton({
+				text: "Mark as read and continue"
+			}) }}
+		</form>
+		{% endif %}
+
+		{% elif responded %}
 
 		<h2 class="govuk-heading-m">Your response</h2>
 
