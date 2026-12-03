@@ -521,14 +521,11 @@ module.exports = function (router) {
     res.redirect(nextPage(req, 'your-details'));
   });
 
-  // Your details. ?fix=1 is from "check the email address you gave us" on
-  // check your email: saving sends the email again to the corrected address
-  // and goes straight back to check your email, without check your answers.
+  // Your details
   router.get(`${base}/application/:applicationId/your-details`, function (req, res) {
     const application = findApplication(req, res);
     if (!application) return;
-    delete req.session.data.fix;
-    renderComment(req, res, 'your-details', application, { change: req.query.change, fix: req.query.fix });
+    renderComment(req, res, 'your-details', application, { change: req.query.change });
   });
 
   router.post(`${base}/application/:applicationId/your-details`, function (req, res) {
@@ -542,13 +539,8 @@ module.exports = function (router) {
     // Empty check only. No format check, so usability testing participants
     // can type anything rather than being slowed down by a realistic address.
     if (!email) errors.email = 'Enter your email address';
-    delete req.session.data.fix;
     if (Object.keys(errors).length) {
-      return renderComment(req, res, 'your-details', application, { change: req.body.change, fix: req.body.fix, errors });
-    }
-    if (req.body.fix && req.session.data[keys.status] === 'pending') {
-      req.session.data[keys.resent] = true;
-      return res.redirect('check-your-email');
+      return renderComment(req, res, 'your-details', application, { change: req.body.change, errors });
     }
     res.redirect('check-answers');
   });
@@ -579,6 +571,30 @@ module.exports = function (router) {
     const resent = req.session.data[keys.resent];
     delete req.session.data[keys.resent];
     renderComment(req, res, 'check-your-email', application, { resent });
+  });
+
+  // Email address, from "check the email address you gave us" on check
+  // your email. Saving sends the email again to this address and goes
+  // straight back to check your email, without check your answers.
+  router.get(`${base}/application/:applicationId/email-address`, function (req, res) {
+    const application = findApplication(req, res);
+    if (!application) return;
+    renderComment(req, res, 'email-address', application);
+  });
+
+  router.post(`${base}/application/:applicationId/email-address`, function (req, res) {
+    const application = findApplication(req, res);
+    if (!application) return;
+    const keys = commentKeys(application.id);
+    // Empty check only, as on your details
+    if (!String(req.session.data[keys.email] || '').trim()) {
+      return renderComment(req, res, 'email-address', application, {
+        errors: { email: 'Enter your email address' }
+      });
+    }
+    req.session.data[keys.status] = 'pending';
+    req.session.data[keys.resent] = true;
+    res.redirect('check-your-email');
   });
 
   // Send the email again (GOV.UK Design System, Confirm an email address:

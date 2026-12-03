@@ -4,7 +4,6 @@
 
 {% set navActive = "alerts" %}
 {% set pageTitle = "Check your email" %}
-{% set backLink = "check-answers" %}
 
 {#
   After Set up alert. The alert is pending until the link in the email is
@@ -14,6 +13,8 @@
   the wording of the comment journey's check your email page: show the
   address, say to select the link, and let people send the email again or
   change the address. Sending it again shows a success banner, once.
+  No back link, as in GOV.UK email-alert-frontend: the alert is already
+  waiting for the link.
 #}
 
 {% block content %}

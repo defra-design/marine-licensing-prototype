@@ -1,0 +1,55 @@
+{% extends "versions/multiple-sites-v2/public-register-v1/includes/layout.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set navActive = "applications" %}
+{% set question = "What is your email address?" %}
+{% set pageTitle = ("Error: " if errors else "") + question %}
+{% set backLink = "check-your-email" %}
+
+{#
+  From "check the email address you gave us" on check your email. Only the
+  email address, filled in so a typo is easy to spot, as in the alerts
+  journey. Saving sends the email again to this address and goes back to
+  check your email.
+#}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        {% if errors %}
+        {{ govukErrorSummary({
+            titleText: "There is a problem",
+            errorList: [{ text: errors.email, href: "#" + keys.email }]
+        }) }}
+        {% endif %}
+
+        <form method="post" novalidate>
+
+            {{ govukInput({
+                label: {
+                    text: question,
+                    classes: "govuk-label--l",
+                    isPageHeading: true
+                },
+                hint: { text: "We will email you a link to send your comment." },
+                id: keys.email,
+                name: keys.email,
+                type: "email",
+                value: answers.email,
+                autocomplete: "email",
+                spellcheck: false,
+                errorMessage: { text: errors.email } if errors and errors.email else undefined
+            }) }}
+
+            {{ govukButton({ text: "Continue" }) }}
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
