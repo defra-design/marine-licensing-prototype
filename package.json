@@ -11,7 +11,7 @@
     "@x-govuk/govuk-prototype-filters": "2.0.0",
     "accessible-autocomplete": "^3.0.1",
     "govuk-frontend": "^6.6.0",
-    "govuk-prototype-kit": "13.20.6",
+    "govuk-prototype-kit": "13.20.7",
     "jquery": "3.7.1"
   }
 }
