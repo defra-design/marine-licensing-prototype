@@ -26,53 +26,63 @@
 
 {% block content %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+ <div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-xl">
-        {{ pageHeadingTextHTML }}
-      </h1>
+    <h1 class="govuk-heading-xl">
+      You need a marine licence
+    </h1>
 
-      <p class="govuk-body">
-        Based on your answers, you can apply for a marine licence without needing an assessment.
-      </p>
+    <p class="govuk-body">
+      Based on your answers, you can apply for a marine licence without needing an assessment.
+    </p>
 
-      <p class="govuk-body">
-        The application fee is £50.
-      </p>
+    <p class="govuk-body">
+      The application fee is £50.
+    </p>
 
-      <h2 class="govuk-heading-m">
-        Apply for a marine licence
-      </h2>
+    <h2 class="govuk-heading-m">Before you start</h2>
 
-      <p class="govuk-body">
-        To get your marine licence, you will need to:
-      </p>
+    <p class="govuk-body">You'll need:</p>
 
-      <ul class="govuk-list govuk-list--bullet">
-        <li>sign in or create an account</li>
-        <li>provide details about your proposed work</li>
-        <li>check your answers and accept a declaration</li>
-        <li>pay the application fee</li>
-      </ul>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>details of the site where the activity will take place</li>
+      <li>information about what the activity involves</li>
+      <li>start and end dates for your activity</li>
+    </ul>
 
-      <p class="govuk-body">
-        You will receive your marine licence once you have completed your application and paid the fee.
-      </p>
+    <p class="govuk-body">
+      You'll also need a Defra account. You can sign in with GOV.UK One Login or Government Gateway. If you do not have a Defra account, you'll be asked to create one after you sign in.
+    </p>
 
-      {{ govukButton({
-        text: "Start now",
-        href: "sign-in",
-        isStartButton: true
-      }) }}
+    <h2 class="govuk-heading-m">Applying for the marine licence</h2>
 
-      <p class="govuk-body">
-        <a href="#" class="govuk-link">
-          Download a PDF record of your answers
-        </a>
-      </p>
+    <p class="govuk-body">
+      To get your marine licence, you'll need to:
+    </p>
 
-    </div>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>complete your application</li>
+      <li>review your application details and accept a declaration</li>
+      <li> pay the £50 application fee</li>
+    </ul>
+
+    <p class="govuk-body">
+      You will receive your marine licence once you have completed your application and paid the fee.
+    </p>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "sign-in",
+      isStartButton: true
+    }) }}
+
+    <p class="govuk-body">
+      <a href="#" class="govuk-link">
+        Download a PDF record of your answers
+      </a>
+    </p>
+
   </div>
-
+</div>
 {% endblock %}
