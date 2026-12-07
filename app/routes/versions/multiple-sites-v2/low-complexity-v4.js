@@ -2549,7 +2549,7 @@ module.exports = function (router) {
       const errors = {};
 
       if (comment !== 'yes' && comment !== 'no') {
-        errors.comment = 'Select yes if you want to comment on the consultation summary';
+        errors.comment = 'Select yes if you have any comments on the consultation summary';
       } else if (comment === 'yes' && !comments) {
         errors.comments = 'Enter your comments';
       } else if (comment === 'yes' && comments.length > 2000) {
