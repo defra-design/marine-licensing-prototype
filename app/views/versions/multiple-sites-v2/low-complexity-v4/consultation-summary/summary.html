@@ -67,11 +67,11 @@
 			}) }}
 		{% elif deadlinePassed %}
 			{{ govukInsetText({
-				text: "The deadline to comment on this summary was " + deadline + ". We did not receive a response from you."
+				text: "The deadline to respond to this summary was " + deadline + ". We did not receive a response from you."
 			}) }}
 		{% endif %}
 
-		<p class="govuk-body">We sent you this summary on {{ sentDate }}.{% if canRespond %} You can comment on it until {{ deadline }}.{% elif info %} It is for your information. You do not need to respond to it.{% endif %}</p>
+		<p class="govuk-body">We sent you this summary on {{ sentDate }}.{% if canRespond %} You can respond until {{ deadline }}. If you do not respond by then, we will make our decision without your comments.{% elif info %} It is for your information. You do not need to respond to it.{% endif %}</p>
 
 		<h2 class="govuk-heading-m">Who we consulted</h2>
 
@@ -81,7 +81,7 @@
 			{% endfor %}
 		</ul>
 
-		<h2 class="govuk-heading-m">Summary</h2>
+		<h2 class="govuk-heading-m">{% if info %}Summary{% else %}Summary of consultee responses and public comments{% endif %}</h2>
 
 		{% for paragraph in summary %}
 		<p class="govuk-body">{{ paragraph }}</p>
@@ -104,8 +104,8 @@
 		{{ govukSummaryList({
 			rows: [
 				{
-					key: { text: "Do you want to comment on the consultation summary?" },
-					value: { text: "Yes" if comment == 'yes' else "No, I have no comments" }
+					key: { text: "Do you have any comments on the consultation summary?" },
+					value: { text: "Yes" if comment == 'yes' else "No" }
 				},
 				{
 					key: { text: "Your comments" },
@@ -135,11 +135,11 @@
 				idPrefix: "consultation-summary-comment",
 				fieldset: {
 					legend: {
-						text: "Do you want to comment on the consultation summary?",
+						text: "Do you have any comments on the consultation summary?",
 						classes: "govuk-fieldset__legend--m"
 					}
 				},
-				hint: { text: "You can comment until " + deadline + ". You do not have to." },
+				hint: { text: "You can respond until " + deadline + ". You do not have to comment. We will take any comments into account when we make our decision." },
 				errorMessage: { text: errors.comment } if errors.comment,
 				items: [
 					{
@@ -150,7 +150,7 @@
 					},
 					{
 						value: "no",
-						text: "No, I have no comments",
+						text: "No",
 						checked: comment == 'no'
 					}
 				]
