@@ -69,6 +69,12 @@ Formatted Markdown straight in the chat, not in a code block, with a `---` line 
 
 The example below shows the tone and level of detail. Its plain-text layout is from before this change: use the Markdown format above.
 
+## Saving it to the repo
+
+Also save the write-up as a Markdown file in `docs/flows/` in the prototype's repo, so the developer-ticket skill and the BAs can read it alongside the code. Name it after the section and flow, for example `docs/flows/consultation-v3-view-application.md`. Use the same Markdown as the chat version, without the `---` lines.
+
+Keep the file in step with the chat version: when Tom asks for changes, update both. If he says he's edited it in Jira and pastes it back, replace the file with his version. Don't commit unless Tom asks.
+
 ## Example
 
 This is the standard to match for tone, level of detail and component naming.
