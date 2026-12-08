@@ -82,3 +82,21 @@ The public register is under "Public register" on the index page. "[Public regis
 - Poole Harbour swing moorings
 
 The others show "To follow" on "Marine plan policies", "Water quality" and "Other permissions" (placeholder content).
+
+### Content design
+
+#### Sub navigation labels
+
+The pages use short labels that describe what's on each page, in plain English, so the Sub navigation doesn't wrap onto a second line, for now. This may happen in the future as more labels and sections are added but we need to be mindful of the length of the labels.
+
+- "Water quality", not "WFD" or "Water Framework Directive": "WFD" is jargon that most applicants and members of the public won't recognise, and the full name is too long for a navigation label. "Water quality" says what the page is about. The page heading spells out "Water Framework Directive", so the formal term is still there for anyone who needs it. Consultees see "Water quality" too, so every view uses the same label.
+- "Fees" and "Publishing" (applicant only):
+  - "Fees" covers the fee estimate they accepted and their invoicing details.
+  - "Publishing" covers whether they asked us to withhold information from the public register. We tried "Public register", but it made the Sub navigation wrap.
+
+#### Agreed terms used on these pages
+
+- "Reference number": matches the live exemptions service.
+- "Date submitted": the same date for the applicant and MMO. "Date published" is a different, later date.
+- "Activity" on the public register: the applicant journey keeps "Type of activity", where it's the question.
+- "Applicant" on the public register and consultee views; "Who the marine licence is for" on the applicant's own view: the person reading their own view may be an agent.
