@@ -31,29 +31,37 @@ module.exports = function (router) {
     next();
   });
 
-  // Consultation v2 "Applicant and consultee" version. When it is switched on
-  // in the consultation v2 tray and you come here from the consultations
-  // journey, the v4 pages add a Consultations tab and tile, and show Natural
+  // Consultation v2 and v3 "Applicant and consultee" version. When it is
+  // switched on in that consultation's tray and you come here from its
+  // consultations journey, the v4 pages add a Consultations tab and tile
+  // (linking back to the same consultation version), and show Natural
   // England as the organisation. Arriving from anywhere else (the index,
   // the emails, a typed URL) gives LCML v4 exactly as it always was. Moving
   // between v4 pages keeps whichever journey you were in.
   router.use(`/versions/${version}/${section}`, function (req, res, next) {
     const data = req.session.data;
     const from = (req.get('Referer') || '').replace(/^https?:\/\/[^/]+/, '');
-    if (from.startsWith(`/versions/${version}/consultation-v2/`)) {
-      data['consultation-v2-in-journey'] = true;
+    const fromConsultation = ['consultation-v2', 'consultation-v3']
+      .find(name => from.startsWith(`/versions/${version}/${name}/`));
+    if (fromConsultation) {
+      data['lcml-v4-consultation-journey'] = fromConsultation;
     } else if (!from.startsWith(`/versions/${version}/${section}/`)) {
-      delete data['consultation-v2-in-journey'];
+      delete data['lcml-v4-consultation-journey'];
     }
-    res.locals.bothRoles = ['both', 'both-empty'].includes(data['consultation-v2-roles']) && !!data['consultation-v2-in-journey'];
+    // Tidy up the key used before v3 was linked
+    delete data['consultation-v2-in-journey'];
+    const consultation = data['lcml-v4-consultation-journey'];
+    const roles = consultation ? data[`${consultation}-roles`] : null;
+    const consultationQuery = consultation ? (data[`${consultation}-version-query`] || '') : '';
+    res.locals.bothRoles = ['both', 'both-empty'].includes(roles);
     // "Applicant and consultee – no submissions": the Submissions page has
     // nothing on it, so it shows the empty message instead of the table
-    res.locals.noSubmissions = res.locals.bothRoles && data['consultation-v2-roles'] === 'both-empty';
+    res.locals.noSubmissions = res.locals.bothRoles && roles === 'both-empty';
     if (res.locals.bothRoles) {
-      res.locals.consultationsUrl = `/versions/${version}/consultation-v2/consultations${data['consultation-v2-version-query'] || ''}`;
+      res.locals.consultationsUrl = `/versions/${version}/${consultation}/consultations${consultationQuery}`;
       // The submissions page matches the consultations page width: wide
       // unless the tray has it on standard width (?layout=standard)
-      res.locals.consultationWide = !/[?&]layout=standard(&|$)/.test(data['consultation-v2-version-query'] || '');
+      res.locals.consultationWide = !/[?&]layout=standard(&|$)/.test(consultationQuery);
       // Display only: res.locals.data is a copy, so the session keeps the
       // applicant organisation for the usual v4 journeys
       if (res.locals.data) {
