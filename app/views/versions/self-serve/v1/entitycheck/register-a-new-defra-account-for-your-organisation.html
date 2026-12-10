@@ -1,0 +1,85 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% block pageTitle %}
+  Create a new Defra account for your organisation - Get permission for marine work
+{% endblock %}
+
+{% block header %}
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ govukHeader({
+  homepageUrl: "/",
+  classes: "govuk-header--full-width-border"
+}) }}
+{{ govukServiceNavigation({
+  serviceName: "Get permission for marine work"
+}) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+  tag: {
+    text: "Prototype"
+  }
+}) }}
+  <a class="govuk-back-link" href="javascript:window.history.back()">Back</a>
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        Create a new Defra account for your organisation
+      </h1>
+
+      <p class="govuk-body">
+        You are about to sign in or create a new account. You must create an account specifically for the organisation.
+      </p>
+
+      {{ govukInsetText({
+        html: "If your organisation is a local authority or other government department, you must contact <a href='mailto:marine.consents@marinemanagement.org.uk' class='govuk-link'>marine.consents@marinemanagement.org.uk</a> to create a new Defra account."
+      }) }}
+
+      <h2 class="govuk-heading-m">
+        What you will need
+      </h2>
+
+      <p class="govuk-body">
+        To create a new account for an organisation, you will need:
+      </p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the Companies House number (if the business is a limited company)</li>
+        <li>the email and phone number for the business</li>
+        <li>a Government Gateway user ID or GOV.UK One Login</li>
+      </ul>
+
+      <p class="govuk-body">
+        If you do not have a Government Gateway ID or One Login, you can create one in the next step.
+      </p>
+
+      <ul class="govuk-list">
+        <li>
+          <a href="creating-a-defra-account" class="govuk-link" target="_blank" rel="noopener noreferrer">How to create a Defra account (opens in new tab)</a>
+        </li>
+      </ul>
+
+      <form action="sign-in" method="get" novalidate>
+        
+        {{ govukButton({
+          text: "Continue",
+          classes: "govuk-!-margin-top-3"
+        }) }}
+        
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}

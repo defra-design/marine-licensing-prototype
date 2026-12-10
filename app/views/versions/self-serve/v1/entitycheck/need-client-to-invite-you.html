@@ -1,0 +1,101 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  You need to get your client to invite you to their Defra account - Get permission for marine work
+{% endblock %}
+
+{% block header %}
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ govukHeader({
+  homepageUrl: "/",
+  classes: "govuk-header--full-width-border"
+}) }}
+{{ govukServiceNavigation({
+  serviceName: "Get permission for marine work"
+}) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+  tag: {
+    text: "Prototype"
+  }
+}) }}
+  {% if data['organisation-name'] %}
+  <div class="app-organisation-switcher">
+    <span class="govuk-body-s govuk-!-font-weight-bold app-organisation-switcher__name">{{ data['organisation-name'] }}</span>
+  </div>
+  {% endif %}
+  <a class="govuk-back-link" href="javascript:window.history.back()">Back</a>
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+        You need to get your client to invite you to their Defra account
+      </h1>
+
+      {{ govukWarningText({
+        text: "If you do not set up your Defra account correctly your exempt activity notification will not be valid. This is because it will not be registered to the organisation the exemption is for.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      <p class="govuk-body">
+        You cannot create a Defra account as an agent or third party working on behalf of a client.
+      </p>
+
+      <h2 class="govuk-heading-m">
+        If your client already has a Defra account
+      </h2>
+
+      <p class="govuk-body">
+        You need to ask your client to invite you to their Defra account as an intermediary.
+      </p>
+
+      <ul class="govuk-list">
+        <li>
+          <a href="creating-a-defra-account" class="govuk-link">How to create a Defra account</a>
+        </li>
+      </ul>
+
+      <h2 class="govuk-heading-m">
+        If your client does not have a Defra account
+      </h2>
+
+      <p class="govuk-body">
+        Ask your client to create a Defra account and invite you to it as an intermediary.
+      </p>
+
+      <p class="govuk-body">
+        To create an account, your client needs to:
+      </p>
+
+      <ol class="govuk-list govuk-list--number">
+        <li>Sign in to, or create a GOV.UK One Login or Government Gateway account.</li>
+        <li>Select <strong>Get permission for marine work</strong>.</li>
+        <li>Create a Defra account.</li>
+        <li>Invite you to their account as an intermediary.</li>
+      </ol>
+
+      <ul class="govuk-list">
+        <li>
+          <a href="adding-users-to-a-defra-account-as-an-admin" class="govuk-link">How to add users to a Defra account</a>
+        </li>
+      </ul>
+
+      {{ govukButton({
+        text: "Sign out",
+        classes: "govuk-!-margin-top-3"
+      }) }}
+    </div>
+  </div>
+
+{% endblock %}

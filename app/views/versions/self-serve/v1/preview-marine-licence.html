@@ -1,0 +1,605 @@
+{% extends "../layouts/low-complexity-v4.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% set sites = data['self-serve-sites'] or [] %}
+{% set activity = data['self-serve-iat-activity'] or {} %}
+
+{% block pageTitle %}
+  Preview your marine licence - Get permission for marine work
+{% endblock %}
+
+{% block beforeContent %}
+
+  {% include "../includes/phase-banner.html" %}
+
+  {% if data['organisation-name'] %}
+    {% include "../includes/organisation-switcher.html" %}
+  {% endif %}
+
+  <a class="govuk-back-link" href="check-your-answers#licence-preview">
+    Back
+  </a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <strong class="govuk-tag govuk-tag--grey govuk-!-margin-bottom-3">
+      Draft
+    </strong>
+
+    <h1 class="govuk-heading-xl">
+      Preview your marine licence
+    </h1>
+
+    {{ govukWarningText({
+      text: "This is a draft marine licence. It does not authorise you to carry out marine activities.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p class="govuk-body">
+      This preview is based on the information you have provided
+      in your application.
+    </p>
+
+    <p class="govuk-body">
+      If you need to change any details, return to
+      <a class="govuk-link" href="check-your-answers">
+        Check your answers
+      </a>.
+    </p>
+
+    <nav aria-label="Licence contents">
+
+      <h2 class="govuk-heading-m">Contents</h2>
+
+      <ol class="govuk-list govuk-list--number">
+        <li>
+          <a class="govuk-link" href="#introduction">
+            Introduction
+          </a>
+        </li>
+        <li>
+          <a class="govuk-link" href="#general">
+            General
+          </a>
+        </li>
+        <li>
+          <a class="govuk-link" href="#project-overview">
+            Project overview
+          </a>
+        </li>
+        <li>
+          <a class="govuk-link" href="#licensed-activities">
+            Licensed activities
+          </a>
+        </li>
+        <li>
+          <a class="govuk-link" href="#licence-conditions">
+            Licence conditions
+          </a>
+        </li>
+        <li>
+          <a class="govuk-link" href="#compliance">
+            Compliance and enforcement
+          </a>
+        </li>
+        <li>
+          <a class="govuk-link" href="#licence-schedules">
+            Licence schedules
+          </a>
+        </li>
+      </ol>
+
+    </nav>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <!-- Introduction -->
+
+    <h2 class="govuk-heading-l" id="introduction">
+      1. Introduction
+    </h2>
+
+    <p class="govuk-body">
+      This is a licence granted by the MMO on behalf of the
+      Secretary of State to authorise the licence holder to
+      carry out activities for which a licence is required
+      under Part 4 of the Marine and Coastal Access Act 2009.
+    </p>
+
+    <p class="govuk-body">
+      The licence does not absolve the licence holder from
+      seeking any other consents or approvals which may be
+      required before you commence with the activities to
+      which it refers.
+    </p>
+
+    <h3 class="govuk-heading-m">
+      1.1 Licence number
+    </h3>
+
+    <dl class="govuk-summary-list">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Licence number
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Not assigned
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Case reference
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Not assigned
+        </dd>
+      </div>
+
+    </dl>
+
+    <h3 class="govuk-heading-m">
+      1.2 Licence holder
+    </h3>
+
+    <p class="govuk-body">
+      The licence holder is the person or organisation
+      set out below:
+    </p>
+
+    <dl class="govuk-summary-list">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Name or company name
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ data['organisation-name'] or 'Not provided' }}
+        </dd>
+      </div>
+
+    </dl>
+
+    <h3 class="govuk-heading-m">
+      1.3 Licence date
+    </h3>
+
+    <dl class="govuk-summary-list">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Version
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Not assigned
+        </dd>
+      </div>
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Date of original issue
+        </dt>
+        <dd class="govuk-summary-list__value">
+          Not yet issued
+        </dd>
+      </div>
+
+    </dl>
+
+    <h3 class="govuk-heading-m">
+      1.4 Licence validity
+    </h3>
+
+    <p class="govuk-body">
+      This licence is valid from the licence start date
+      to the licence end date.
+    </p>
+
+    <!-- General -->
+
+    <h2 class="govuk-heading-l" id="general">
+      2. General
+    </h2>
+
+    <h3 class="govuk-heading-m">
+      2.1 Interpretation
+    </h3>
+
+    <p class="govuk-body">
+      In this licence, terms are as defined below:
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+
+      <li>
+        "licensed activity" means any activity set out
+        in section 4 of this licence.
+      </li>
+
+      <li>
+        "licence holder" means the person(s) or
+        organisation(s) named in section 1 above
+        to whom this licence is granted.
+      </li>
+
+      <li>
+        "MMO" means the Marine Management Organisation.
+      </li>
+
+      <li>
+        "mean high water springs" means the average of
+        high water heights occurring at the time of
+        spring tides.
+      </li>
+
+      <li>
+        "sea bed" or "seabed" means the ground under
+        the sea.
+      </li>
+
+      <li>
+        "the 2009 Act" means the Marine and Coastal
+        Access Act 2009.
+      </li>
+
+      <li>
+        All times shall be taken to be the time on
+        any given day.
+      </li>
+
+      <li>
+        All geographical co-ordinates contained within
+        this licence are in WGS84 format (latitude and
+        longitude degrees and minutes to three decimal
+        places) unless stated otherwise.
+      </li>
+
+    </ul>
+
+    <h3 class="govuk-heading-m">
+      2.2 Contacts
+    </h3>
+
+    <p class="govuk-body">
+      Except where otherwise indicated, the main point
+      of contact with the MMO and the address for email
+      and postal returns and correspondence shall be:
+    </p>
+
+    <p class="govuk-body">
+      Marine Management Organisation<br>
+      Lancaster House<br>
+      Hampshire Court<br>
+      Newcastle upon Tyne<br>
+      NE4 7YH
+    </p>
+
+    <p class="govuk-body">
+      Telephone: 0300 123 1032
+    </p>
+
+    <p class="govuk-body">
+      Email:
+      <a class="govuk-link"
+         href="mailto:marine.consents@marinemanagement.org.uk">
+        marine.consents@marinemanagement.org.uk
+      </a>
+    </p>
+
+    <!-- Project overview -->
+
+    <h2 class="govuk-heading-l" id="project-overview">
+      3. Project overview
+    </h2>
+
+    <h3 class="govuk-heading-m">
+      3.1 Project title
+    </h3>
+
+    <p class="govuk-body">
+      {{ data['low-complexity-project-name-text-input'] }}
+    </p>
+
+    <h3 class="govuk-heading-m">
+      3.2 Project description
+    </h3>
+
+    <p class="govuk-body">
+      {{ data['low-complexity-project-background'] }}
+    </p>
+
+    <!-- Licensed activities -->
+
+    <h2 class="govuk-heading-l" id="licensed-activities">
+      4. Licensed activities
+    </h2>
+
+    <p class="govuk-body">
+      This section sets out the licensed activities.
+      The licensed activities are authorised to be
+      carried on only in accordance with the activity
+      details below and with the licence conditions
+      as set out in section 5 of this licence.
+    </p>
+
+    {% for site in sites %}
+
+      {% set values = site.values %}
+      {% set activities = values['low-complexity-file-upload-activities'] or [] %}
+      {% set siteActivity = activities[0] or {} %}
+
+      <div class="govuk-summary-card">
+
+        <div class="govuk-summary-card__title-wrapper">
+          <h3 class="govuk-summary-card__title">
+            Site {{ site.number }}:
+            {{ values['low-complexity-site-name'] }}
+          </h3>
+        </div>
+
+        <div class="govuk-summary-card__content">
+
+          <h4 class="govuk-heading-s">
+            Activity {{ site.number }}.1
+          </h4>
+
+          <dl class="govuk-summary-list">
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Type of activity
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ activity.type }}
+              </dd>
+            </div>
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Activity category
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ activity.category }}
+              </dd>
+            </div>
+
+            {% if activity.specificActivities and activity.specificActivities.length %}
+
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                  Specific activities
+                </dt>
+                <dd class="govuk-summary-list__value">
+
+                  <ul class="govuk-list govuk-list--bullet">
+
+                    {% for item in activity.specificActivities %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+
+                  </ul>
+
+                </dd>
+              </div>
+
+            {% endif %}
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Activity description
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ siteActivity['low-complexity-activity-description'] or values['low-complexity-activity-description'] or 'Not provided' }}
+              </dd>
+            </div>
+
+          </dl>
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+    <!-- Licence conditions -->
+
+    <h2 class="govuk-heading-l" id="licence-conditions">
+      5. Licence conditions
+    </h2>
+
+    <h3 class="govuk-heading-m">
+      5.1 General conditions
+    </h3>
+
+    <h4 class="govuk-heading-s">
+      5.1.1 Notification of commencement
+    </h4>
+
+    <p class="govuk-body">
+      Notification must be sent to the MMO prior to the
+      commencement of the first instance of any licensed
+      activity. This notice must be received by the MMO
+      no less than 24 hours before the commencement of
+      that licensed activity.
+    </p>
+
+    <h4 class="govuk-heading-s">
+      5.1.2 Licenced conditions binding other parties
+    </h4>
+
+    <p class="govuk-body">
+      Where provisions under section 71(5) of the 2009
+      Act apply, all conditions attached to this licence
+      apply to any person who for the time being owns,
+      occupies or enjoys any use of the licensed
+      activities for which this licence has been granted.
+    </p>
+
+    <h4 class="govuk-heading-s">
+      5.1.3 Agents / contractors / sub-contractors
+    </h4>
+
+    <p class="govuk-body">
+      Notification must be sent to the MMO in writing of
+      any agents, contractors or subcontractors that will
+      carry on any licensed activity listed in section 4
+      of this licence on behalf of the licence holder.
+      Such notification must be received by the MMO no
+      less than 24 hours before the commencement of the
+      licensed activity.
+    </p>
+
+    <p class="govuk-body">
+      A copy of this licence and any subsequent revisions
+      or amendments must be provided to, read and
+      understood by any agents, contractors or
+      sub-contractors that will carry on any licensed
+      activity listed in section 4 of this licence on
+      behalf of the licence holder.
+    </p>
+
+    <h4 class="govuk-heading-s">
+      5.1.4 Vessels
+    </h4>
+
+    <p class="govuk-body">
+      Notification must be sent to the MMO in writing of
+      any vessel being used to carry on any licensed
+      activity listed in section 4 of this licence on
+      behalf of the licence holder. Such notification
+      must be received by the MMO no less than 24 hours
+      before the commencement of the licensed activity.
+      Notification must include the master's name,
+      vessel type, vessel IMO number and vessel owner
+      or operating company.
+    </p>
+
+    <p class="govuk-body">
+      A copy of this licence and any subsequent revisions
+      or amendments must be read and understood by the
+      masters of any vessel being used to carry on any
+      licensed activity listed in section 4 of this
+      licence, and a copy of this licence must be held
+      on board any such vessel.
+    </p>
+
+    <h4 class="govuk-heading-s">
+      5.1.5 Change of circumstance and licence validity
+    </h4>
+
+    <div class="govuk-inset-text">
+      Prototype placeholder: wording for this condition
+      requires confirmation.
+    </div>
+
+    <h3 class="govuk-heading-m">
+      5.2 Project specific conditions
+    </h3>
+
+    <div class="govuk-inset-text">
+      Prototype placeholder: applicable project specific
+      conditions have not yet been configured.
+    </div>
+
+    <!-- Compliance and enforcement -->
+
+    <h2 class="govuk-heading-l" id="compliance">
+      6. Compliance and enforcement
+    </h2>
+
+    <p class="govuk-body">
+      This licence and its terms and conditions are
+      issued under the Marine and Coastal Access Act 2009.
+    </p>
+
+    <p class="govuk-body">
+      Any breach of the licence terms and conditions
+      may lead to enforcement action being taken.
+      This can include variation, revocation or
+      suspension of the licence, the issuing of an
+      enforcement notice, or criminal proceedings,
+      which may carry a maximum penalty of an
+      unlimited fine and / or a term of imprisonment
+      of up to two years.
+    </p>
+
+    <p class="govuk-body">
+      Your attention is drawn to Part 4 of the Marine
+      and Coastal Access Act 2009, in particular sections
+      65, 85 and 89 which set out offences, and also
+      to sections 86, 87 and 109 which concern defences.
+    </p>
+
+    <p class="govuk-body">
+      The MMO's
+      <a class="govuk-link"
+         href="https://www.gov.uk/government/publications/compliance-and-enforcement-strategy">
+        Compliance and Enforcement Strategy
+      </a>
+      can be found on our website.
+    </p>
+
+    <!-- Licence schedules -->
+
+    <h2 class="govuk-heading-l" id="licence-schedules">
+      7. Licence schedules
+    </h2>
+
+    {% for site in sites %}
+
+      {% set values = site.values %}
+
+      <h3 class="govuk-heading-m">
+        Licence schedule {{ site.number }}
+      </h3>
+
+      <h4 class="govuk-heading-s">
+        {{ values['low-complexity-site-name'] }}
+      </h4>
+
+      {% if values.hasUploadedSiteFile %}
+
+        {% if values['low-complexity-site-location-change-count'] %}
+
+          <img
+            src="/public/images/map-8-points.jpg"
+            alt="Illustrative map for site {{ site.number }}"
+            class="govuk-!-width-full govuk-!-margin-bottom-4">
+
+        {% else %}
+
+          <img
+            src="/public/images/map-5-points.jpg"
+            alt="Illustrative map for site {{ site.number }}"
+            class="govuk-!-width-full govuk-!-margin-bottom-4">
+
+        {% endif %}
+
+      {% endif %}
+
+      <div class="govuk-inset-text">
+        Prototype placeholder: geographical coordinates
+        for this site have not yet been configured.
+      </div>
+
+    {% endfor %}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    {{ govukButton({
+      text: "Return to check your answers",
+      href: "check-your-answers#licence-preview"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

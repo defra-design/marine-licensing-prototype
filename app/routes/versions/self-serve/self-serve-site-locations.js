@@ -39,6 +39,72 @@ const subsection = "site-details";
     'low-complexity-impacts-completed'
   ];
 
+
+  // File-upload sites: shared IAT activity, independent site details.
+  const siteKeys = [
+    'low-complexity-site-name', 'low-complexity-site-name-completed',
+    'low-complexity-file-type', 'hasUploadedSiteFile',
+    'low-complexity-site-location-change-count',
+    'low-complexity-file-upload-activities', ...ACTIVITY_DATA_KEYS
+  ];
+  const siteBase = `/versions/${version}/${section}/${subsection}`;
+  function sitesFor(session) {
+    const d = session.data;
+    if (!d['self-serve-sites']) {
+      d['self-serve-sites'] = [{ number: 1, values: {} }];
+      d['self-serve-active-site'] = 1;
+    }
+    return d['self-serve-sites'];
+  }
+  function saveSite(session) {
+    const d = session.data;
+    const sites = sitesFor(session);
+    const site = sites.find(s => s.number === d['self-serve-active-site']);
+    if (!site) return;
+    site.values = {};
+    siteKeys.forEach(k => {
+      if (d[k] !== undefined) site.values[k] = JSON.parse(JSON.stringify(d[k]));
+    });
+  }
+  function selectSite(session, site) {
+    const d = session.data;
+    siteKeys.forEach(k => delete d[k]);
+    delete d['low-complexity-current-edit-activity'];
+    delete d['low-complexity-site-location-changing'];
+    Object.assign(d, JSON.parse(JSON.stringify(site.values)));
+    d['self-serve-active-site'] = site.number;
+  }
+  function siteComplete(site) {
+    const v = site.values;
+    const a = (v['low-complexity-file-upload-activities'] || [])[0] || {};
+    return Boolean(v.hasUploadedSiteFile && v['low-complexity-site-name-completed'] &&
+      v['low-complexity-site-name'] && a['low-complexity-activity-description-completed'] &&
+      a['low-complexity-activity-description']);
+  }
+  function reviewComplete(session) {
+    const a = session.data['self-serve-iat-activity'];
+    const sites = sitesFor(session);
+    return Boolean(a && a.type && a.category && sites.length && sites.every(siteComplete));
+  }
+  router.get(`${siteBase}/add-another-site`, function(req, res) {
+    saveSite(req.session);
+    const sites = sitesFor(req.session);
+    const site = { number: Math.max(...sites.map(s => s.number)) + 1, values: {} };
+    sites.push(site);
+    selectSite(req.session, site);
+    delete req.session.data['site-details-confirmed-complete'];
+    res.redirect(`${siteBase}/which-type-of-file`);
+  });
+  router.get(`${siteBase}/edit-site`, function(req, res) {
+    saveSite(req.session);
+    const site = sitesFor(req.session).find(s => s.number === Number(req.query.site));
+    const pages = ['site-name', 'change-site-location', 'load-activity', 'which-type-of-file'];
+    if (!site || !pages.includes(req.query.page)) return res.redirect(`${siteBase}/review-site-details`);
+    selectSite(req.session, site);
+    delete req.session.data['site-details-confirmed-complete'];
+    const suffix = req.query.page === 'load-activity' ? '?activity=1&page=activity-description' : '';
+    res.redirect(`${siteBase}/${req.query.page}${suffix}`);
+  });
   // ==============================================================================================
   // File upload multi-activity helpers
   // ==============================================================================================
@@ -172,9 +238,9 @@ const subsection = "site-details";
     }
     if (!isManual && session.data['low-complexity-current-edit-activity']) {
       const actNum = session.data['low-complexity-current-edit-activity'];
-      return base + '#site-1-activity-' + actNum;
+      return base + '#site-' + (session.data['self-serve-active-site'] || 1) + '-activity-' + actNum;
     }
-    return anchor ? base + '#' + anchor : base;
+    return anchor ? base + '#' + anchor.replace('site-1', 'site-' + (session.data['self-serve-active-site'] || 1)) : base;
   }
 
   /////////////////////////////////////////////////////////
@@ -323,92 +389,28 @@ const subsection = "site-details";
       delete req.session.data['low-complexity-current-edit-activity'];
     }
 
-    // Ensure activities array exists
-    const activities = getFileUploadActivities(req.session);
-
-    // Construction file uploads (only relevant when a construction-new activity exists)
-    const hasConstructionNew = siteHasConstructionNew(req.session);
-    const constructionFiles = hasConstructionNew ? getConstructionFiles(req.session) : [];
-
+    getFileUploadActivities(req.session);
+    saveSite(req.session);
     res.render(`versions/${version}/${section}/${subsection}/review-site-details`, {
-      activities: activities,
-      hasConstructionNew: hasConstructionNew,
-      constructionFiles: constructionFiles
+      sites: sitesFor(req.session), allComplete: reviewComplete(req.session)
     });
   });
 
-  // Review site details router (POST)
-  router.post(`/versions/${version}/${section}/${subsection}/review-site-details-router`, function (req, res) {
-    // Mark that user has visited site details journey
-    req.session.data['has-visited-site-details'] = true;
-
-    // Clear previous error
-    delete req.session.data['low-complexity-site-details-finished-error'];
-
-    // Check if the "finished" radios were shown (all details complete)
-    // Compute allComplete server-side to match the template logic
-    const siteNameComplete = req.session.data['low-complexity-site-name-completed'];
-    const activities = getFileUploadActivities(req.session);
-    let allComplete = !!siteNameComplete;
-    activities.forEach(act => {
-      if (!act['low-complexity-type-of-activity-completed']) allComplete = false;
-      if (!act['low-complexity-activity-description-completed']) allComplete = false;
-      if (!act['low-complexity-site-duration-completed']) allComplete = false;
-      if (!act['low-complexity-date-completed-by-completed']) allComplete = false;
-      if (!act['low-complexity-months-of-activity-completed']) allComplete = false;
-      if (!act['low-complexity-working-hours-completed']) allComplete = false;
+  router.post(`${siteBase}/review-site-details-router`, function(req, res) {
+    saveSite(req.session);
+    const d = req.session.data;
+    d['has-visited-site-details'] = true;
+    const complete = reviewComplete(req.session);
+    if (complete) d['site-details-confirmed-complete'] = true;
+    else delete d['site-details-confirmed-complete'];
+    console.log('[self-serve] Site completion:', {
+      complete,
+      iatComplete: Boolean(d['self-serve-iat-activity']?.type && d['self-serve-iat-activity']?.category),
+      sites: sitesFor(req.session).map(site => ({ number: site.number, complete: siteComplete(site), uploaded: Boolean(site.values.hasUploadedSiteFile) }))
     });
-
-    // Construction file uploads must all be complete when a construction-new activity exists
-    if (siteHasConstructionNew(req.session)) {
-      const constructionFiles = getConstructionFiles(req.session);
-      if (constructionFiles.length === 0) allComplete = false;
-      constructionFiles.forEach(f => { if (!f.filename) allComplete = false; });
-    }
-
-    if (allComplete) {
-      // Validate the radio selection
-      const finished = req.session.data['low-complexity-site-details-finished'];
-      if (!finished) {
-        req.session.data['low-complexity-site-details-finished-error'] = true;
-        return res.redirect('review-site-details');
-      }
-    }
-
-    if (allComplete) {
-      const finished = req.session.data['low-complexity-site-details-finished'];
-
-      if (finished === 'Yes') {
-        req.session.data['site-details-confirmed-complete'] = true;
-        // Once MPPs have been unlocked, keep them accessible even if the user
-        // later re-opens site details to add a site/activity.
-        req.session.data['mpp-previously-unlocked'] = true;
-
-        const mppLoad = req.session.data['mpp-load'];
-        delete req.session.data['mpp-load'];
-        if (mppLoad === 'success' || mppLoad === 'timeout') {
-          req.session.data['mpp-load-outcome'] = mppLoad;
-          return res.redirect('../loading-marine-plan-policies');
-        }
-      } else {
-        delete req.session.data['site-details-confirmed-complete'];
-      }
-    }
-
-    // Check if we need to return to check answers
-    if (req.session.data['camefromcheckanswers'] === 'true') {
-      req.session.data['camefromcheckanswers'] = false;
-      // Only return to check-your-answers if every task list section is still complete
-      // If anything is incomplete or not yet started, send them to the task list instead
-      if (allTasksComplete(req.session.data)) {
-        res.redirect('../check-your-answers#site-location');
-      } else {
-        res.redirect('../marine-licence-start-page');
-      }
-    } else {
-      // Normal flow - redirect back to task list
-      res.redirect('../marine-licence-start-page');
-    }
+    const fromCheck = d['camefromcheckanswers'] === 'true';
+    d['camefromcheckanswers'] = false;
+    res.redirect(fromCheck && allTasksComplete(d) ? '../check-your-answers#site-location' : '../marine-licence-start-page');
   });
 
   /////////////////////////////////////////////////////////
@@ -949,6 +951,11 @@ const subsection = "site-details";
     // Clear errors and mark as completed
     req.session.data['low-complexity-activity-description-errorthispage'] = "false";
     req.session.data['low-complexity-activity-description-completed'] = true;
+    if (req.session.data['low-complexity-site-location-method'] !== 'manual-entry') {
+      getFileUploadActivities(req.session);
+      saveFileUploadActivityFromSession(req.session, 1);
+      saveSite(req.session);
+    }
     res.redirect(getReviewUrl(req.session, 'site-1-activity-1'));
   });
 
@@ -1152,6 +1159,8 @@ const subsection = "site-details";
 
   // Delete all sites router (POST)
   router.post(`/versions/${version}/${section}/${subsection}/delete-all-sites-router`, function (req, res) {
+    delete req.session.data['self-serve-sites'];
+    delete req.session.data['self-serve-active-site'];
     // Clear all site details data
 
     // File upload journey data

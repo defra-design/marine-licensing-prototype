@@ -1,0 +1,136 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Marine licence application for an organisation - Get permission for marine work
+{% endblock %}
+
+{% block header %}
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{{ govukHeader({
+  homepageUrl: "/",
+  classes: "govuk-header--full-width-border"
+}) }}
+{{ govukServiceNavigation({
+  serviceName: "Get permission for marine work"
+}) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+  tag: {
+    text: "Prototype"
+  }
+}) }}
+  <a class="govuk-back-link" href="javascript:window.history.back()">Back</a>
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">
+       Marine licence application for an organisation
+      </h1>
+
+      {{ govukWarningText({
+        text: "If you do not set up your Defra account correctly, your marine licence may be issued to the wrong person or organisation.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      <p class="govuk-body">
+        If you're already registered with the organisation the application is for, go back and select the correct organisation.
+      </p>
+
+      <h2 class="govuk-heading-m">
+        You're an employee of the organisation
+      </h2>
+
+      <h3 class="govuk-heading-s">
+        If the organisation does not have a Defra account
+      </h3>
+
+      {{ govukInsetText({
+        html: "If your organisation is a local authority or other government department, you must contact <a href='mailto:marine.consents@marinemanagement.org.uk' class='govuk-link'>marine.consents@marinemanagement.org.uk</a> to create a new Defra account."
+      }) }}
+
+      <p class="govuk-body">
+        To create a new Defra account for your organisation, you need to:
+      </p>
+
+      <ol class="govuk-list govuk-list--number">
+        <li>Go to <a href="#" class="govuk-link">Your Defra account</a>.</li>
+        <li>Select <strong>Register a new account</strong> in the <strong>Your accounts</strong> section.</li>
+        <li>Select a <strong>business or organisation account</strong>.</li>
+        <li>Continue the Defra account creation process.</li>
+      </ol>
+
+      <h3 class="govuk-heading-s">
+        Get invited to an existing Defra account
+      </h3>
+
+      <p class="govuk-body">
+        Ask your organisation's Defra account administrator to invite you to your organisation's Defra account.
+      </p>
+
+      <p>Contact <a href="mailto:marine.consents@marinemanagement.org.uk" class="govuk-link">marine.consents@marinemanagement.org.uk</a> if you do not know who the administrator is. </p>
+
+      <h2 class="govuk-heading-m">
+        You're the agent or intermediary for a client organisation
+      </h2>
+
+      <h3 class="govuk-heading-s">
+        If your client already has a Defra account
+      </h3>
+
+      <p class="govuk-body">
+        You need to ask your client to invite you to their Defra account as an intermediary.
+      </p>
+
+      <h3 class="govuk-heading-s">
+        If your client does not have a Defra account
+      </h3>
+
+      <p class="govuk-body">
+        Ask your client to create a Defra account and invite you to it as an intermediary.
+      </p>
+
+      <p class="govuk-body">
+        To create an account, your client needs to take the following steps:
+      </p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a href="#" class="govuk-link">Sign in to or create a Defra account</a> for their <strong>business or organisation</strong>.</li>
+        <li>They'll create a Defra account using GOV.UK Login or Government Gateway.</li>
+        <li>Invite you as an intermediary under <strong>Manage account users</strong>.</li>
+        <li>Give you access to the <strong>Get permission for marine work</strong> service.</li>
+      </ul>
+
+      <h2 class="govuk-heading-m">
+        Guidance
+      </h2>
+
+      <ul class="govuk-list">
+        <li>
+          <a href="creating-a-defra-account" class="govuk-link">How to create a Defra account</a>
+        </li>
+        <li>
+          <a href="adding-users-to-a-defra-account-as-an-admin" class="govuk-link">How to add users to a Defra account</a>
+        </li>
+      </ul>
+
+      {{ govukButton({
+        text: "Sign out",
+        classes: "govuk-!-margin-top-3"
+      }) }}
+
+    </div>
+  </div>
+
+{% endblock %}
