@@ -260,7 +260,7 @@
                     <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-top-4 govuk-!-margin-bottom-1">Supporting documents</p>
                     <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                         {% for document in policy.documents %}
-                        <li>{{ documentLink(document.file) }}<br>{{ document.location }}</li>
+                        <li>{{ documentLink(document.file) }}{% if not document.file.withheld %}<br>{{ published(document.location) }}{% endif %}</li>
                         {% endfor %}
                     </ul>
                     {% endif %}
@@ -272,20 +272,27 @@
 </div>
 {% endmacro %}
 
-{# A marine plan policy supporting document #}
+{# A marine plan policy supporting document. A withheld document takes its
+   type and policies with it, as on the LCML v4 public register preview. #}
 {% macro supportingDocumentCard(document, number, level = 3) %}
 {% set policyList %}
 <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
     {% for link in document.policies %}
-    <li>{{ link.name }} ({{ link.code }}) – {{ link.location }}</li>
+    <li>{{ link.name }} ({{ link.code }}) – {{ published(link.location) }}</li>
     {% endfor %}
 </ul>
 {% endset %}
+{% if document.file.withheld %}
+{{ summaryCard("Supporting document " + number, [
+    ["File upload", documentLink(document.file)]
+], level) }}
+{% else %}
 {{ summaryCard("Supporting document " + number, [
     ["File upload", documentLink(document.file)],
     ["Type", document.type],
     ["Policies", policyList | safe]
 ], level) }}
+{% endif %}
 {% endmacro %}
 
 {% macro wfdCard(details, level = 3) %}

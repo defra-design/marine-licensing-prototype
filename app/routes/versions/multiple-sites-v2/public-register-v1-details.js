@@ -94,6 +94,36 @@ module.exports = {
       }
     ],
     policyGroups: POLICIES.teignmouth,
+    // The LCML v4 redaction page's three supporting documents, as the case
+    // officer redacted them: the ecological assessment is published as it is,
+    // the technical specification is the applicant's redacted copy with the
+    // pontoon size taken out of where the information is, and the operations
+    // plan is withheld, as it names the harbour master
+    supportingDocuments: [
+      {
+        filename: 'teignmouth-pontoon-ecological-assessment.pdf',
+        type: 'Ecological Assessment',
+        policies: [
+          { code: 'SW-BIO-1', name: 'South West Biodiversity 1', location: 'Section 3, pages 6 to 11' },
+          { code: 'SW-MPA-1', name: 'South West Marine protected areas 1', location: 'Appendix B, pages 20 to 22' }
+        ]
+      },
+      {
+        filename: { filename: 'teignmouth-pontoon-technical-specification.pdf', replacedBy: 'teignmouth-pontoon-technical-specification-redacted.pdf' },
+        type: 'Technical or Engineering Report',
+        policies: [
+          { code: 'SW-UWN-1', name: 'South West Underwater noise 1', location: 'Section 2.3, ***REDACTED*** pontoon and wall guide fixing method' }
+        ]
+      },
+      {
+        filename: { filename: 'teignmouth-pontoon-operations-plan.pdf', withheld: true },
+        type: 'Other supporting evidence',
+        policies: [
+          { code: 'SW-ACC-1', name: 'South West Access 1', location: 'Section 2, gangway access and boarding arrangements' },
+          { code: 'SW-PS-1', name: 'South West Ports, harbours and shipping 1', location: 'Appendix A, letter from the Harbour Master, ***REDACTED***' }
+        ]
+      }
+    ],
     wfd: {
       withinOneNauticalMile: 'Yes',
       excludedActivities: 'No',

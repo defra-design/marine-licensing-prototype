@@ -162,7 +162,7 @@
                             <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-top-4 govuk-!-margin-bottom-1">Supporting documents</p>
                             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                                 {% for document in policy.documents %}
-                                <li>{{ documentLink(document.file) }}<br>{{ document.location }}</li>
+                                <li>{{ documentLink(document.file) }}{% if not document.file.withheld %}<br>{{ published(document.location) }}{% endif %}</li>
                                 {% endfor %}
                             </ul>
                             {% endif %}
@@ -184,8 +184,10 @@
                 <dl class="govuk-summary-list">
                     <div class="govuk-summary-list__row">
                         <dt class="govuk-summary-list__key">File upload</dt>
-                        <dd class="govuk-summary-list__value"><a class="govuk-link govuk-link--no-visited-state" href="#">{% set doc = documentFor(document.filename) %}{{ doc.filename }} ({{ doc.format }}{% if doc.size %}, {{ doc.size }}{% endif %})</a></dd>
+                        <dd class="govuk-summary-list__value">{{ documentLink(document.filename) }}</dd>
                     </div>
+                    {# A withheld document takes its type and policies with it #}
+                    {% if not document.filename.withheld %}
                     <div class="govuk-summary-list__row">
                         <dt class="govuk-summary-list__key">Type</dt>
                         <dd class="govuk-summary-list__value">{{ document.type }}</dd>
@@ -195,11 +197,12 @@
                         <dd class="govuk-summary-list__value">
                             <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
                                 {% for link in document.policies %}
-                                <li>{{ link.name }} ({{ link.code }}) – {{ link.location }}</li>
+                                <li>{{ link.name }} ({{ link.code }}) – {{ published(link.location) }}</li>
                                 {% endfor %}
                             </ul>
                         </dd>
                     </div>
+                    {% endif %}
                 </dl>
             </div>
         </div>
