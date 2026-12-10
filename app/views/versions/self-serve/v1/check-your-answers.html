@@ -1,0 +1,306 @@
+{% extends "../layouts/low-complexity-v4.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set sites = data['self-serve-sites'] or [] %}
+{% set activity = data['self-serve-iat-activity'] or {} %}
+
+{% block pageTitle %}
+  Check your answers - Get permission for marine work
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "../includes/phase-banner.html" %}
+
+  {% if data['organisation-name'] %}
+    {% include "../includes/organisation-switcher.html" %}
+  {% endif %}
+
+  <a class="govuk-back-link" href="marine-licence-start-page">Back</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">
+      {{ data['low-complexity-project-name-text-input'] }}
+    </span>
+
+    <h1 class="govuk-heading-l">
+      Check your answers
+    </h1>
+<!-- Applicant details -->
+
+<div class="govuk-summary-card">
+  <div class="govuk-summary-card__title-wrapper">
+    <h2 class="govuk-summary-card__title">
+      Applicant details
+    </h2>
+  </div>
+
+  <div class="govuk-summary-card__content">
+    <dl class="govuk-summary-list">
+
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Who the marine licence is for
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ data['organisation-name'] or 'Not provided' }}
+        </dd>
+      </div>
+
+    </dl>
+  </div>
+</div>
+    <!-- Application details -->
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">
+          Application details
+        </h2>
+      </div>
+
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Application name
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['low-complexity-project-name-text-input'] }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="application-name?camefromcheckanswers=true">
+                Change<span class="govuk-visually-hidden"> application name</span>
+              </a>
+            </dd>
+          </div>
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Proposed works summary
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['low-complexity-project-background'] }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="project-details/proposed-works-summary?camefromcheckanswers=true">
+                Change<span class="govuk-visually-hidden"> proposed works summary</span>
+              </a>
+            </dd>
+          </div>
+
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Preferred start and end dates of the licence
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['start-date-month'] | toMonth }}
+              {{ data['start-date-year'] }}
+              to
+              {{ data['end-date-month'] | toMonth }}
+              {{ data['end-date-year'] }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="project-details/start-and-end-dates?camefromcheckanswers=true">
+                Change<span class="govuk-visually-hidden"> start and end dates</span>
+              </a>
+            </dd>
+          </div>
+
+        </dl>
+      </div>
+    </div>
+
+    <!-- Site and activity details -->
+
+    <h2 class="govuk-heading-m" id="site-location">
+      Site and activity details
+    </h2>
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">
+          Providing the site location
+        </h2>
+      </div>
+
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Method of providing site location
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if data['low-complexity-site-location-method'] == 'manual-entry' %}
+                Enter the coordinates manually
+              {% else %}
+                File upload
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    {% for site in sites %}
+
+      {% set values = site.values %}
+      {% set activities = values['low-complexity-file-upload-activities'] or [] %}
+      {% set siteActivity = activities[0] or {} %}
+
+      <!-- Site details -->
+
+      <div class="govuk-summary-card" id="site-{{ site.number }}">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Site {{ site.number }}
+          </h2>
+
+          <ul class="govuk-summary-card__actions">
+            <li class="govuk-summary-card__action">
+              <a class="govuk-link" href="site-details/review-site-details?camefromcheckanswers=true#site-{{ site.number }}">
+                Change<span class="govuk-visually-hidden"> site {{ site.number }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list govuk-summary-list--full-width">
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Site name
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ values['low-complexity-site-name'] }}
+              </dd>
+            </div>
+
+            <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+              <dt class="govuk-summary-list__key govuk-summary-list__key--full-width map-label">
+                Map view
+              </dt>
+
+              <dd class="govuk-summary-list__value govuk-summary-list__value--full-width">
+                {% if values.hasUploadedSiteFile %}
+                  {% if values['low-complexity-site-location-change-count'] %}
+                    <img src="/public/images/map-8-points.jpg"
+                         alt="Map showing site {{ site.number }} location"
+                         width="100%">
+                  {% else %}
+                    <img src="/public/images/map-5-points.jpg"
+                         alt="Map showing site {{ site.number }} location"
+                         width="100%">
+                  {% endif %}
+                {% else %}
+                  Not provided
+                {% endif %}
+              </dd>
+            </div>
+
+          </dl>
+        </div>
+      </div>
+
+      <!-- Site activity details -->
+
+      <div class="govuk-summary-card" id="site-{{ site.number }}-activity-1">
+
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Site {{ site.number }} activity details
+          </h2>
+
+          <ul class="govuk-summary-card__actions">
+            <li class="govuk-summary-card__action">
+              <a class="govuk-link" href="site-details/review-site-details?camefromcheckanswers=true#site-{{ site.number }}-activity-1">
+                Change<span class="govuk-visually-hidden"> site {{ site.number }} activity details</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Type of activity
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ activity.type }}
+              </dd>
+            </div>
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Activity category
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ activity.category }}
+              </dd>
+            </div>
+
+            {% if activity.specificActivities and activity.specificActivities.length %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                  Specific activities
+                </dt>
+                <dd class="govuk-summary-list__value">
+                  <ul class="govuk-list govuk-list--bullet">
+                    {% for item in activity.specificActivities %}
+                      <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </dd>
+              </div>
+            {% endif %}
+
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Activity description
+              </dt>
+              <dd class="govuk-summary-list__value">
+                {{ siteActivity['low-complexity-activity-description'] or values['low-complexity-activity-description'] or 'Not provided' }}
+              </dd>
+            </div>
+
+          </dl>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+    <h2 class="govuk-heading-m" id="licence-preview">
+      Preview your marine licence
+    </h2>
+
+    <p class="govuk-body">
+      You can preview your marine licence, including the
+      conditions you must comply with, before submitting
+      your application.
+    </p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="preview-marine-licence">
+        Preview your marine licence
+      </a>
+    </p>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "declaration"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}
