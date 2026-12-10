@@ -2,7 +2,7 @@
 // Not a route file – required by consultation-v2.js, which adds each one to
 // its request as request.application.
 //
-// Only Hayling, Poole, Dart and Teignmouth have one, for the show and tell. Hayling has one
+// Only Hayling, Poole, Dart and Teignmouth have one. Hayling has one
 // marine plan policy supporting document and Poole has none, to show both. Dart
 // is in two marine plan areas, so it has policies from both plans. Teignmouth
 // is redacted. The other

@@ -161,6 +161,14 @@
             <p class="govuk-body">{{ policy.info }}</p>
             <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Applicant’s consideration</p>
             <p class="govuk-body govuk-!-margin-bottom-0">{{ policy.consideration }}</p>
+            {% if policy.documents | length %}
+            <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-top-4 govuk-!-margin-bottom-1">Supporting documents</p>
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                {% for document in policy.documents %}
+                <li>{{ documentLink(document.file) }}<br>{{ document.location }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
         </dd>
     </div>
     {% endfor %}

@@ -358,7 +358,17 @@ module.exports = function (router) {
         documentFor({ filename: `${id}-site-location-shapefile.zip`, generated: true }, 'Site location Shapefile')
       ].concat(group.documents.slice(1))
     }));
-    return Object.assign({}, details, { sites, supportingDocuments, wfd, documentGroups, cardDocumentGroups });
+    // Each policy also lists the documents that support it, as a link to the
+    // file with where in it to look, as under each policy on LCML v4 check
+    // your answers
+    const policyGroups = (details.policyGroups || []).map(group => Object.assign({}, group, {
+      policies: group.policies.map(policy => Object.assign({}, policy, {
+        documents: supportingDocuments.flatMap(doc => doc.policies
+          .filter(link => link.code === policy.code)
+          .map(link => ({ file: doc.file, location: link.location })))
+      }))
+    }));
+    return Object.assign({}, details, { sites, supportingDocuments, wfd, documentGroups, cardDocumentGroups, policyGroups });
   }
 
   // View an application. Two versions, from the tray: the application
