@@ -2,8 +2,9 @@
 // Not a route file – required by consultation-v3.js, which adds each one to
 // its request as request.application.
 //
-// Only Hayling, Poole, Dart and Teignmouth have one, for the show and tell. Hayling has one
-// marine plan policy supporting document and Poole has none, to show both. Dart
+// Only Hayling, Poole, Dart and Teignmouth have one. Hayling has two
+// marine plan policy supporting documents, both under S-BIO-1, and Poole
+// has none, to show both. Dart
 // is in two marine plan areas and answers every policy from both plans (79),
 // to show how long the policies can get. Teignmouth
 // is redacted. The other
@@ -367,6 +368,14 @@ function build(application) {
   (application.supportingDocuments || []).forEach(doc => {
     doc.policies.forEach(link => { link.name = POLICIES[link.code].name; });
   });
+  // Each policy also lists the documents that support it, as a link to the
+  // file with where in it to look, as under each policy on LCML v4 check
+  // your answers
+  application.policyGroups.forEach(group => group.policies.forEach(policy => {
+    policy.documents = (application.supportingDocuments || []).flatMap(doc => doc.policies
+      .filter(link => link.code === policy.code)
+      .map(link => ({ file: doc.filename, location: link.location })));
+  }));
   return application;
 }
 
@@ -450,6 +459,14 @@ const APPLICATIONS = {
         policies: [
           { code: 'S-BIO-1', location: 'Section 4, pages 9 to 14' },
           { code: 'S-MPA-1', location: 'Section 5, pages 15 to 18' }
+        ]
+      },
+      {
+        filename: 'hayling-groynes-winter-bird-survey.pdf',
+        type: 'Bird survey',
+        policies: [
+          { code: 'S-BIO-1', location: 'Section 2, pages 3 to 6' },
+          { code: 'S-DIST-1', location: 'Section 3, pages 7 to 12' }
         ]
       }
     ],

@@ -14,7 +14,7 @@
 {#
   Read-only view of the submitted application, following the view details
   page in LCML v4. Hayling and Poole have a fuller application
-  (request.application) for the show and tell. For the rest only the
+  (request.application). For the rest only the
   top-level sections are filled in; the others are placeholders.
 
   Teignmouth is redacted, as consultees see the same redacted version as the
@@ -71,7 +71,7 @@
         {% set app = request.application %}
         {% if app %}
 
-        {# Fuller application for the show and tell, from consultation-v3-applications.js #}
+        {# Fuller application, from consultation-v3-applications.js #}
         {{ summaryCard("Application overview", [
             ["Application type", "Marine licence application"],
             ["Status", applicationStatus],
@@ -158,6 +158,14 @@
                             <p class="govuk-body">{{ policy.info }}</p>
                             <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Applicant’s consideration</p>
                             <p class="govuk-body govuk-!-margin-bottom-0">{{ policy.consideration }}</p>
+                            {% if policy.documents | length %}
+                            <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-top-4 govuk-!-margin-bottom-1">Supporting documents</p>
+                            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                                {% for document in policy.documents %}
+                                <li>{{ documentLink(document.file) }}<br>{{ document.location }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
                         </dd>
                     </div>
                     {% endfor %}

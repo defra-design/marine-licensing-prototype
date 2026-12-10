@@ -383,7 +383,7 @@ module.exports = function (router) {
     }
   };
 
-  // Fuller view-application pages for the show and tell (Hayling and Poole)
+  // Fuller view-application pages (Hayling and Poole)
   Object.keys(APPLICATIONS).forEach(id => { REQUESTS[id].application = APPLICATIONS[id]; });
 
   // Each request's status lives in the session as consultation-v2-<id>-status so

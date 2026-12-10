@@ -111,7 +111,19 @@ module.exports = {
     summary: 'We are applying for a marine licence to repair 6 timber groynes on the Hayling Island seafront. Rotten planks and posts will be replaced like for like with hardwood, working from the beach at low tide.',
     startAndEndDates: 'April 2027 to June 2027',
     // Earlier than consultation v2, so it is before it was published here
-    submittedOffset: -26
+    submittedOffset: -26,
+    // A second supporting document, as on consultation v3, so a policy has
+    // more than one document under it
+    supportingDocuments: CONSULTATION.hayling.supportingDocuments.concat([
+      {
+        filename: 'hayling-groynes-winter-bird-survey.pdf',
+        type: 'Bird survey',
+        policies: [
+          { code: 'S-BIO-1', name: 'South Biodiversity 1', location: 'Section 2, pages 3 to 6' },
+          { code: 'S-DIST-1', name: 'South Disturbance 1', location: 'Section 3, pages 7 to 12' }
+        ]
+      }
+    ])
   }),
 
   poole: Object.assign({}, CONSULTATION.poole, {
