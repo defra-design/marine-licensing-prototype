@@ -1,14 +1,13 @@
 const path = require('path');
-const mppV3Documents = require('./low-complexity-v4-marine-plan-policies-v3-documents.js');
 
 module.exports = function (router) {
-  const version = "versions/multiple-sites-v2";
-  const section = "low-complexity-v4";
+  const version = "versions/self-serve";
+  const section = "v1";
   const subsection = "site-details";
   const manualEntry = "manual-entry";
-  const basePath = `/versions/multiple-sites-v2/low-complexity-v4/site-details/manual-entry`;
+
+  const basePath = `/${version}/${section}/${subsection}/${manualEntry}`;
   const viewBase = `${version}/${section}/${subsection}/${manualEntry}`;
-  // Shared activity/upload views live in site-details/ (not the manual-entry subfolder)
   const sharedViewBase = `${version}/${section}/${subsection}`;
 
   // ==============================================================================================
@@ -168,29 +167,14 @@ module.exports = function (router) {
 
   // True when every task list section is complete – mirrors the condition that shows
   // the "Check and send your application" button on marine-licence-start-page
-  function allTasksComplete(data) {
-    const mppPrefix = data['mpp-version'] == '3' ? 'marine-plan-policy-v3-'
-      : data['mpp-version'] == '2' ? 'marine-plan-policy-v2-' : 'marine-plan-policy-';
-    const mppComplete = ['s-acc-1', 's-bio-1', 's-agg-4', 's-emp-1', 's-uwn-2']
-      .every(key => data[mppPrefix + key + '-completed']) &&
-      // v3: every policy flagged as relying on a document must have one linked
-      (data['mpp-version'] != '3' || mppV3Documents.summarise(data).docsComplete);
-    return Boolean(
-      data['low-complexity-project-background-completed'] &&
-      data['low-complexity-dates-completed'] &&
-      data['site-details-confirmed-complete'] &&
-      mppComplete &&
-      data['low-complexity-wfd-completed'] &&
-      (data['user_type'] !== 'organisation' || data['low-complexity-special-legal-powers-completed']) &&
-      data['low-complexity-harbour-authority-completed'] &&
-      data['low-complexity-other-permissions-completed'] &&
-      data['low-complexity-consultation-completed'] &&
-      data['low-complexity-sharing-information-completed'] &&
-      data['low-complexity-fee-estimate-completed'] == 'true' &&
-      data['low-complexity-fee-estimate-rejected'] != 'true'
-    );
-  }
-
+// Check whether all required application tasks are complete
+function allTasksComplete(data) {
+  return Boolean(
+    data['low-complexity-project-name-text-input'] &&
+    data['low-complexity-project-background-completed'] &&
+    data['site-details-confirmed-complete']
+  );
+}
   // ==============================================================================================
   // Construction file upload helpers (manual entry path — per site)
   // ==============================================================================================

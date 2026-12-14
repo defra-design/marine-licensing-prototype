@@ -158,10 +158,10 @@ const subsection = "site-details";
 
   // True when every task list section is complete – mirrors the condition that shows
   // the "Check and send your application" button on marine-licence-start-page
-  function allTasksComplete(data) {
+function allTasksComplete(data) {
   return Boolean(
+    data['low-complexity-project-name-text-input'] &&
     data['low-complexity-project-background-completed'] &&
-    data['low-complexity-dates-completed'] &&
     data['site-details-confirmed-complete']
   );
 }
@@ -347,26 +347,25 @@ const subsection = "site-details";
   /////////////////////////////////////////////////////////
   //////// Upload file page
   /////////////////////////////////////////////////////////
-  router.get(`/versions/${version}/${section}/${subsection}/upload-file`, function (req, res) {
-    res.render(`versions/${version}/${section}/${subsection}/upload-file`);
-  });
+router.post(`${siteBase}/upload-file-router`, function (req, res) {
+  const d = req.session.data;
 
-  // Upload file router (POST)
-  router.post(`/versions/${version}/${section}/${subsection}/upload-file-router`, function (req, res) {
-    // For prototype, redirect to review site details after file upload
-    req.session.data['hasUploadedSiteFile'] = true;
-    // Mark that user has visited site details journey (reached review page)
-    req.session.data['has-visited-site-details'] = true;
-
-    // If changing site location, toggle the change count and clear the changing flag
-    if (req.session.data['low-complexity-site-location-changing']) {
-      const count = (req.session.data['low-complexity-site-location-change-count'] || 0) + 1;
-      req.session.data['low-complexity-site-location-change-count'] = count;
-      delete req.session.data['low-complexity-site-location-changing'];
+  d['self-serve-sites'] = [1, 2].map(number => ({
+    number,
+    values: {
+      'low-complexity-file-type': d['low-complexity-file-type'],
+      hasUploadedSiteFile: true
     }
+  }));
 
-    res.redirect('review-site-details');
-  });
+  selectSite(req.session, d['self-serve-sites'][0]);
+
+  d['has-visited-site-details'] = true;
+
+  delete d['site-details-confirmed-complete'];
+
+  res.redirect('review-site-details');
+});
 
   /////////////////////////////////////////////////////////
   //////// Review site details page
