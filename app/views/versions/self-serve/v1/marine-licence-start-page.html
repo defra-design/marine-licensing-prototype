@@ -79,27 +79,7 @@
         </div>
       </li>
 
-      <!-- Preferred licence dates -->
-
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          <a class="govuk-link govuk-task-list__link govuk-link--no-visited-state"
-             href="project-details/start-and-end-dates"
-             aria-describedby="dates-status">
-            Preferred start and end dates of the licence
-          </a>
-        </div>
-
-        <div class="govuk-task-list__status" id="dates-status">
-          {% if data['low-complexity-dates-completed'] %}
-            Completed
-          {% else %}
-            <strong class="govuk-tag govuk-tag--blue">
-              Not yet started
-            </strong>
-          {% endif %}
-        </div>
-      </li>
+     
 
     </ul>
 
@@ -137,12 +117,11 @@
 
     <!-- SUBMIT YOUR APPLICATION -->
 
-    {% set readyToSubmit =
-      data['low-complexity-project-name-text-input']
-      and data['low-complexity-project-background-completed']
-      and data['low-complexity-dates-completed']
-      and data['site-details-confirmed-complete']
-    %}
+ {% set readyToSubmit =
+  data['low-complexity-project-name-text-input']
+  and data['low-complexity-project-background-completed']
+  and data['site-details-confirmed-complete']
+%}
 
     <h2 class="govuk-heading-m">Submit your application</h2>
 

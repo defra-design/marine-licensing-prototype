@@ -26,11 +26,37 @@
 
 {% block content %}
 
+<style>
+  .draft-licence-watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-family: "GDS Transport", Arial, sans-serif;
+    font-size: clamp(80px, 18vw, 240px);
+    font-weight: 700;
+    letter-spacing: 10px;
+    color: rgba(11, 12, 12, 0.07);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+
+  @media print {
+    .draft-licence-watermark {
+      color: rgba(11, 12, 12, 0.12);
+    }
+  }
+</style>
+
+<div class="draft-licence-watermark" aria-hidden="true">DRAFT</div>
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     <strong class="govuk-tag govuk-tag--grey govuk-!-margin-bottom-3">
-      Draft
+      Draft licence
     </strong>
 
     <h1 class="govuk-heading-xl">
@@ -41,6 +67,11 @@
       text: "This is a draft marine licence. It does not authorise you to carry out marine activities.",
       iconFallbackText: "Warning"
     }) }}
+
+    <p class="govuk-body">
+      Your marine licence will be issued once you have submitted
+      your application and paid the £50 fee.
+    </p>
 
     <p class="govuk-body">
       This preview is based on the information you have provided
@@ -198,9 +229,19 @@
       1.4 Licence validity
     </h3>
 
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Licence start date</dt>
+        <dd class="govuk-summary-list__value">Not yet assigned</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Licence end date</dt>
+        <dd class="govuk-summary-list__value">Not yet assigned</dd>
+      </div>
+    </dl>
+
     <p class="govuk-body">
-      This licence is valid from the licence start date
-      to the licence end date.
+      Licence dates will be confirmed when your marine licence is issued.
     </p>
 
     <!-- General -->
