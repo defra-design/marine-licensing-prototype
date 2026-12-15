@@ -23,7 +23,7 @@
         <h1 class="govuk-heading-l">The link to send your comment has expired</h1>
 
         <p class="govuk-body">We have not got your comment.</p>
-        <p class="govuk-body">Links in our emails only work for 24 hours, to keep your comment safe.</p>
+        <p class="govuk-body">Links in our emails stop working after 24 hours, or when we send you a new link. This keeps your comment safe.</p>
         {% if answers.email %}
         <p class="govuk-body">We can send a new link to <strong>{{ answers.email }}</strong>. The consultation closes on {{ application.closingOffset | daysFromToday }}.</p>
         {% endif %}

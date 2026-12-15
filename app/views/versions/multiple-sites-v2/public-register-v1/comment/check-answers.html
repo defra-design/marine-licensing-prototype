@@ -4,7 +4,7 @@
 {% from "govuk/components/button/macro.njk" import govukButton %}
 
 {% set navActive = "applications" %}
-{% set pageTitle = "Check your comment before sending it" %}
+{% set pageTitle = "Check your comment" %}
 {% set backLink = "your-details" %}
 
 {#
@@ -22,7 +22,7 @@
     <div class="govuk-grid-column-two-thirds">
 
         <span class="govuk-caption-l">{{ application.applicationName }}</span>
-        <h1 class="govuk-heading-l">Check your comment before sending it</h1>
+        <h1 class="govuk-heading-l">Check your comment</h1>
 
     </div>
 </div>
@@ -63,12 +63,13 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <h2 class="govuk-heading-m">Now send your comment</h2>
+        <h2 class="govuk-heading-m">Now confirm your comment by email</h2>
+        <p class="govuk-body">When you continue, we will email you a link to send your comment. We will not get your comment until you select the link in the email.</p>
         <p class="govuk-body">We will read your comment and take it into account when we decide whether to grant the marine licence.</p>
         <p class="govuk-body">We will not publish your comment. After the consultation closes, we may publish a summary of all the comments we receive and share it with the applicant.</p>
 
         <form method="post" novalidate>
-            {{ govukButton({ text: "Send comment" }) }}
+            {{ govukButton({ text: "Continue" }) }}
         </form>
 
     </div>

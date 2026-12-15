@@ -4,7 +4,6 @@
 
 {% set navActive = "applications" %}
 {% set pageTitle = "Check your email" %}
-{% set backLink = "check-answers" %}
 
 {#
   After Send comment. The comment is pending until the link in the email
@@ -14,6 +13,9 @@
   Follows the GOV.UK Design System Confirm an email address pattern: show
   the address, say to open the link, and let people send the email again
   or change the address. Sending it again shows a success banner, once.
+  No back link, as in GOV.UK email-alert-frontend: the comment is already
+  waiting for the link. "check the email address you gave us" goes to a
+  page with only the email address on it.
 #}
 
 {% block content %}
@@ -36,7 +38,7 @@
         <p class="govuk-body">The link will stop working after 24 hours. You need to use it before the consultation closes on {{ application.closingOffset | daysFromToday }}.</p>
 
         <h2 class="govuk-heading-m">If you have not got the email</h2>
-        <p class="govuk-body">It may take a few minutes to arrive. Check your spam or junk folder. If it is not there, <a href="your-details?fix=1" class="govuk-link govuk-link--no-visited-state">check the email address you gave us</a>.</p>
+        <p class="govuk-body">It may take a few minutes to arrive. Check your spam or junk folder. If it is not there, <a href="email-address" class="govuk-link govuk-link--no-visited-state">check the email address you gave us</a>.</p>
         <p class="govuk-body"><a href="resend-email" class="govuk-link govuk-link--no-visited-state">Send the email again</a></p>
 
     </div>
