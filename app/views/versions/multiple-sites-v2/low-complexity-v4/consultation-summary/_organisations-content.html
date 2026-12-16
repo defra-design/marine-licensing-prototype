@@ -1,10 +1,10 @@
-{# The organisations content, in both versions: on its own page (organisations.html) and in a tab (tabs.html) #}
+{# The consultee responses content, in both versions: on its own page (organisations.html) and in a tab (tabs.html) #}
 {% from "./_macros.html" import textParagraphs, backToTop %}
 
 
-<h2 class="govuk-heading-m">Responses from organisations</h2>
+<h2 class="govuk-heading-m">Consultee responses</h2>
 
-<p class="govuk-body">We asked {{ respondedOrganisations.length + didNotRespond.length }} organisations for advice about your application. Each response is shown in full, as we received it.</p>
+<p class="govuk-body">These are the responses from organisations we asked for advice or told about your application. Each response is shown in full, as we received it.</p>
 
 {% if respondedOrganisations.length %}
 <nav aria-label="On this page">
@@ -14,10 +14,10 @@
         <li><a class="govuk-link govuk-link--no-visited-state" href="#{{ organisation.id }}">{{ organisation.name }}</a></li>
         {% endfor %}
         {% if didNotRespond.length %}
-        <li><a class="govuk-link govuk-link--no-visited-state" href="#did-not-respond">Did not respond</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#did-not-respond">Organisations that did not respond</a></li>
         {% endif %}
         {% if notified.length %}
-        <li><a class="govuk-link govuk-link--no-visited-state" href="#told-about-your-application">Told about your application</a></li>
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#told-about-your-application">Organisations we told about your application</a></li>
         {% endif %}
     </ul>
 </nav>
@@ -28,8 +28,12 @@
 <h3 class="govuk-heading-m" id="{{ organisation.id }}">{{ organisation.name }}</h3>
 <p class="govuk-body govuk-hint">Responded on {{ organisation.date }}</p>
 
+{% if organisation.notified %}
+<p class="govuk-body">We told them about your application. We did not ask for their advice.</p>
+{% else %}
 <h4 class="govuk-heading-s">What we asked</h4>
 <p class="govuk-body">{{ organisation.asked }}</p>
+{% endif %}
 
 <h4 class="govuk-heading-s">Their response</h4>
 {{ textParagraphs(organisation.paragraphs) }}
@@ -39,8 +43,8 @@
 
 {% if didNotRespond.length %}
 <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-<h3 class="govuk-heading-m" id="did-not-respond">Did not respond</h3>
-<p class="govuk-body">{% if didNotRespond.length == 1 %}This organisation{% else %}These organisations{% endif %} did not respond by the closing date.</p>
+<h3 class="govuk-heading-m" id="did-not-respond">Organisations that did not respond</h3>
+<p class="govuk-body">We asked {% if didNotRespond.length == 1 %}this organisation{% else %}these organisations{% endif %} for advice, but they did not respond by the closing date.</p>
 <ul class="govuk-list govuk-list--bullet">
     {% for organisation in didNotRespond %}
     <li>{{ organisation.name }}</li>
@@ -48,13 +52,14 @@
 </ul>
 {% endif %}
 
+{# Only those that did not respond: one that did is in the list above #}
 {% if notified.length %}
 <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-<h3 class="govuk-heading-m" id="told-about-your-application">Told about your application</h3>
+<h3 class="govuk-heading-m" id="told-about-your-application">Organisations we told about your application</h3>
 <p class="govuk-body">We told {% if notified.length == 1 %}this organisation{% else %}these organisations{% endif %} about your application. We did not ask {% if notified.length == 1 %}it{% else %}them{% endif %} for advice.</p>
 <ul class="govuk-list govuk-list--bullet">
-    {% for name in notified %}
-    <li>{{ name }}</li>
+    {% for organisation in notified %}
+    <li>{{ organisation.name }}</li>
     {% endfor %}
 </ul>
 {% endif %}

@@ -1,14 +1,14 @@
 {% extends "../../layouts/email.html" %}
 
 {% block pageTitle %}
-  Email - Your marine licence application MLA/2026/10016 – consultation summary
+  Email - Consultation summary: MLA/2026/10016, Bude outfall pipe repair
 {% endblock %}
 
 {% set inboxHref = "inbox-consultation-summary" %}
 
 {% block header %}
   {% include "./_mail-chrome.html" %}
-  {% set messageSubject = "Your marine licence application MLA/2026/10016 – consultation summary" %}
+  {% set messageSubject = "Consultation summary: MLA/2026/10016, Bude outfall pipe repair" %}
   {% set messageDate = "Today at 09:12" %}
   {% set messageTo = "Kerenza Hocking" %}
   {% include "./_message-header.html" %}
@@ -51,10 +51,13 @@ h2 {
 
 <p>Dear Kerenza Hocking,</p>
 
-<p>The consultation on your application MLA/2026/10016 has closed. We have written a summary of the consultee responses and public comments we received, and what we will do about them. You can also read the responses and comments in full.</p>
-<p>You can respond to the summary until {{ deadline }}.</p>
+<p>The consultation on your application MLA/2026/10016, Bude outfall pipe repair, has closed.</p>
 
-<p><a href="sign-in-consultation-summary">Sign in to read the summary</a></p>
+<p>We have written a summary of the consultee responses and public comments we received, and what we will do about them. You can also read the responses and comments in full.</p>
+
+<p>Respond to the summary by {{ deadline }}, even if you do not have any comments.</p>
+
+<p><a href="sign-in-consultation-summary">Sign in to read the summary and respond</a></p>
 
 <p>From Marine Management Organisation</p>
 

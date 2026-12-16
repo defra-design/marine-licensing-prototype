@@ -95,8 +95,8 @@
   <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Consultation summary</h3>
   <ul class="govuk-list govuk-list--spaced">
     {% for option in [
-      { tabs: false, text: "Separate pages, with Save draft", url: "/versions/multiple-sites-v2/low-complexity-v4/consultation-summary/summary?consultation-summary-layout=pages" },
-      { tabs: true, text: "Tabs on one page", url: "/versions/multiple-sites-v2/low-complexity-v4/consultation-summary/summary?consultation-summary-layout=tabs" }
+      { tabs: true, text: "Tabs on one page", url: "/versions/multiple-sites-v2/low-complexity-v4/consultation-summary/summary?consultation-summary-layout=tabs" },
+      { tabs: false, text: "Separate pages, with Save draft", url: "/versions/multiple-sites-v2/low-complexity-v4/consultation-summary/summary?consultation-summary-layout=pages" }
     ] %}
     <li>
       {% if summaryTabs === option.tabs %}

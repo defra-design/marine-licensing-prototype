@@ -2,14 +2,14 @@
 {% from "./_macros.html" import textParagraphs, backToTop %}
 
 
-<h2 class="govuk-heading-m">Comments from the public</h2>
+<h2 class="govuk-heading-m">Public comments</h2>
 
 <p class="govuk-body">We received {{ publicComments.length }} comments from members of the public. Each comment is shown in full, as we received it. We have removed the names and contact details of the people who sent them.</p>
 
 {% for comment in publicComments %}
 <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
 <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Comment {{ comment.number }}</h3>
-<p class="govuk-body govuk-hint">Public representative, received {{ comment.date }}</p>
+<p class="govuk-body govuk-hint">Member of the public, received {{ comment.date }}</p>
 {{ textParagraphs(comment.paragraphs) }}
 {% endfor %}
 

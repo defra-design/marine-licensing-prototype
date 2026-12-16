@@ -6,7 +6,7 @@
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 
-<h2 class="govuk-heading-m">Summary</h2>
+<h2 class="govuk-heading-m">Summary of consultee responses and public comments</h2>
 
 {% if responded %}
     {{ govukInsetText({
@@ -22,7 +22,7 @@
 
 {% if canRespond and extendedDays %}
     {{ govukInsetText({
-        text: "We have given you more time to respond. You can now respond until " + deadline + "."
+        text: "We have given you more time. You can now respond until " + deadline + "."
     }) }}
 {% endif %}
 
@@ -57,7 +57,7 @@
                 classes: "govuk-fieldset__legend--m"
             }
         },
-        hint: { text: "You can respond until " + deadline + ". You do not have to send any comments. We will take any comments into account when we make our decision. If you need more time to respond, contact your case officer before " + deadline + "." },
+        hint: { text: "If you do not have any comments, select ‘No’ and send your response. We can then carry on with your application without waiting until " + deadline + ". If you need more time, contact your case officer before that date." },
         errorMessage: { text: errors.comment } if errors.comment,
         items: [
             {

@@ -2,17 +2,10 @@
   Shared by the consultation summary pages, both versions
 #}
 
-{# Paragraphs from MAS, with any list in them as a bulleted list #}
+{# Paragraphs from MAS, as plain text #}
 {% macro textParagraphs(paragraphs) %}
 {% for paragraph in paragraphs %}
 <p class="govuk-body">{{ paragraph.text }}</p>
-{% if paragraph.bullets.length %}
-<ul class="govuk-list govuk-list--bullet">
-    {% for bullet in paragraph.bullets %}
-    <li>{{ bullet }}</li>
-    {% endfor %}
-</ul>
-{% endif %}
 {% endfor %}
 {% endmacro %}
 

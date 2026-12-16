@@ -20,7 +20,11 @@ module.exports = function (router) {
   // The responses and comments are copied from MAS
   // (public/cdp/consultation-responses-bude.json), with Natural England
   // added as an organisation we asked for advice that did not respond, so
-  // the Did not respond list shows. MAS does not have it yet. The marine plan
+  // the Organisations that did not respond list shows. MAS does not have it
+  // yet. Cornwall Council, which we only told about the application, has a
+  // response here that MAS does not have, to show how a response we did not
+  // ask for fits in. To hide it, add this to the URL
+  // ?consultation-summary-notified-responded=no. The marine plan
   // policies from MAS (public/cdp/marine-plan-policies-bude.json). The rest
   // of the application is from MAS's public/cdp/*-bude.html pages. Names and
   // email addresses of the public are in the data, as MAS holds them, but
@@ -63,6 +67,7 @@ module.exports = function (router) {
       extendedDays,
       responded,
       draftSaved: Boolean(data['consultation-summary-draft-saved']),
+      notifiedResponded: data['consultation-summary-notified-responded'] !== 'no',
       startedOffset: -(sentDaysAgo + CONSULTATION_STARTED_BEFORE_SENT),
       sentDate: longDate(-sentDaysAgo),
       deadline: longDate(daysLeft),
@@ -75,37 +80,32 @@ module.exports = function (router) {
   // The responses and comments
   ///////////////////////////////////////////
 
-  // MAS holds each paragraph as plain text, with any list written inline
-  // with bullet characters. Each list is shown as a bulleted list under the
-  // text before it. The words are not changed.
+  // MAS holds each paragraph as plain text, with no formatting
   function paragraphs(text) {
-    return text.map(function (paragraph) {
-      const parts = paragraph.split(/\s*•\s*/);
-      return { text: parts[0], bullets: parts.slice(1) };
-    });
+    return text.map(paragraph => ({ text: paragraph }));
   }
 
-  // Requests for advice, in the same order as the Consultee responses grid
-  // in MAS (by organisation name)
+  // Requests for advice and application notifications, in the same order
+  // as the Consultee responses grid in MAS (by organisation name)
   const ORGANISATIONS = RESPONSES.consultees
-    .filter(consultee => consultee.type === 'Request for advice')
+    .filter(consultee => ['Request for advice', 'Application notification'].includes(consultee.type))
     .sort((a, b) => a.name.localeCompare(b.name));
-
-  // Notified of the application, not asked for advice
-  const NOTIFIED = RESPONSES.consultees
-    .filter(consultee => consultee.type === 'Application notification')
-    .map(consultee => consultee.name);
 
   function organisations(s) {
     return ORGANISATIONS.map(function (consultee) {
+      const notified = consultee.type === 'Application notification';
+      // A notified organisation's response is in unless the URL
+      // hides it
+      const response = notified && !s.notifiedResponded ? null : consultee.response;
       return {
         id: consultee.id,
         name: consultee.name,
+        notified,
         asked: consultee.asked,
         // A response is only in if it came by the consultee closing date
-        responded: Boolean(consultee.response) && consultee.day <= CONSULTATION_PERIOD,
-        date: consultee.response ? longDate(s.startedOffset + consultee.day) : null,
-        paragraphs: consultee.response ? paragraphs(consultee.response) : []
+        responded: Boolean(response) && consultee.day <= CONSULTATION_PERIOD,
+        date: response ? longDate(s.startedOffset + consultee.day) : null,
+        paragraphs: response ? paragraphs(response) : []
       };
     });
   }
@@ -402,13 +402,13 @@ module.exports = function (router) {
   // The task
   ///////////////////////////////////////////
 
-  // Summary, Responses from organisations and Comments from the public are
+  // Summary and your response, Consultee responses and Public comments are
   // pages of the task, with MOJ sub navigation between them. The form is on
   // Summary, under the summary.
   function taskPages(s, current) {
     return [
-      { slug: 'summary', text: 'Summary and response', href: `${taskPath}/summary` },
-      { slug: 'organisations', text: `Organisations (${ORGANISATIONS.length + NOTIFIED.length})`, href: `${taskPath}/organisations` },
+      { slug: 'summary', text: 'Summary and your response', href: `${taskPath}/summary` },
+      { slug: 'organisations', text: `Consultee responses (${organisations(s).filter(o => o.responded).length})`, href: `${taskPath}/organisations` },
       { slug: 'public-comments', text: `Public comments (${RESPONSES.comments.length})`, href: `${taskPath}/public-comments` }
     ].map(page => Object.assign(page, { active: page.slug === current }));
   }
@@ -443,8 +443,10 @@ module.exports = function (router) {
       // responded is the applicant's own response (taskLocals), so these
       // have names of their own
       respondedOrganisations: all.filter(o => o.responded),
-      didNotRespond: all.filter(o => !o.responded),
-      notified: NOTIFIED
+      // Asked for advice and did not respond
+      didNotRespond: all.filter(o => !o.responded && !o.notified),
+      // Only told about the application, and did not respond
+      notified: all.filter(o => !o.responded && o.notified)
     };
   }
 

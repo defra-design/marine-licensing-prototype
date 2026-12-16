@@ -4,7 +4,7 @@
 
 {#
   Version 2 of the Respond to the consultation summary task, the default: Summary and
-  response, Organisations and Public comments as GOV.UK tabs, all on one
+  your response, Consultee responses and Public comments as GOV.UK tabs, all on one
   page. Switching tabs does not leave the page, so anything typed in the
   form is kept without Save draft. On small screens GOV.UK shows the 3
   sections one after another, with links to each at the top.
@@ -46,7 +46,7 @@
         <span class="govuk-caption-l" id="top">{{ application.reference }} – {{ application.applicationName }}</span>
         <h1 class="govuk-heading-l">Consultation summary</h1>
 
-        <p class="govuk-body">Read our summary of the consultation and respond to it on the Summary and response tab. The advice from organisations and the comments from the public are on the other tabs, in full.</p>
+        <p class="govuk-body">Read our summary of the consultation and respond to it, even if you do not have any comments. You can also read the consultee responses and the public comments in full, without losing anything you have written in your response.</p>
 
         {% set summaryHtml %}{% include "./_summary-content.html" %}{% endset %}
         {% set organisationsHtml %}{% include "./_organisations-content.html" %}{% endset %}

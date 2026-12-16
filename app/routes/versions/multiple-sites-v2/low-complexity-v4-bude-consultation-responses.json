@@ -9,7 +9,7 @@
       "by": "Daniel Harvey",
       "response": [
         "Thank you for consulting the Environment Agency. We object to the application as submitted, because there is not enough information to show that the works will not cause pollution of the Cornwall North coastal water body or the Bude Summerleaze bathing water.",
-        "The WFD assessment (bude-outfall-wfd-assessment.pdf) does not explain: • how surface water flowing down the pipe will be managed while the 4 joints are open, for example by over-pumping or a temporary bypass, and what happens if heavy rain is forecast • how wet concrete, cement washout water and high pH run-off will be kept out of the sea when the tide returns, given that each length is poured on the beach • where plant will be refuelled and how spills will be dealt with on the beach.",
+        "The WFD assessment (bude-outfall-wfd-assessment.pdf) does not explain how surface water flowing down the pipe will be managed while the 4 joints are open, for example by over-pumping or a temporary bypass, and what happens if heavy rain is forecast. It also does not explain how wet concrete, cement washout water and high pH run-off will be kept out of the sea when the tide returns, given that each length is poured on the beach, or where plant will be refuelled and how spills will be dealt with on the beach.",
         "We would remove our objection if the applicant provides a pollution prevention plan covering these points. We would then expect the licence to include conditions requiring the works to be carried out in line with that plan and to be finished before the bathing water season starts on 15 May 2027.",
         "Please note that the bathing water at Bude Summerleaze is currently classified as good. Any pollution incident during the works must be reported to us straight away on our incident hotline."
       ]
@@ -37,7 +37,7 @@
       "by": "Alex Byrne",
       "response": [
         "The MCA has no objection to the works, which are carried out from the beach at low water.",
-        "The seaward end of the outfall is covered at high water and could be a hazard to small craft, surfers and swimmers using Summerleaze. We recommend that the licence holder: • installs a lit marker post at the seaward end of the outfall, with a light characteristic agreed with Trinity House • tells the UK Hydrographic Office about the repaired outfall so that charts can be updated • asks Bude Harbour Authority to issue a local notice to mariners before the works start."
+        "The seaward end of the outfall is covered at high water and could be a hazard to small craft, surfers and swimmers using Summerleaze. We recommend that the licence holder installs a lit marker post at the seaward end of the outfall, with a light characteristic agreed with Trinity House, tells the UK Hydrographic Office about the repaired outfall so that charts can be updated, and asks Bude Harbour Authority to issue a local notice to mariners before the works start."
       ]
     },
     {
@@ -63,7 +63,12 @@
       "id": "bude-cornwall",
       "name": "Cornwall Council",
       "type": "Application notification",
-      "status": "No response needed"
+      "status": "No response needed",
+      "day": 9,
+      "response": [
+        "Thank you for telling us about this application. We have no objection to the works.",
+        "The site compound in Summerleaze car park may need temporary planning permission. Please contact our planning team before work starts."
+      ]
     }
   ],
   "comments": [
