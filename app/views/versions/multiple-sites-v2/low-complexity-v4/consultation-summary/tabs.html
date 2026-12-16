@@ -46,6 +46,8 @@
         <span class="govuk-caption-l" id="top">{{ application.reference }} – {{ application.applicationName }}</span>
         <h1 class="govuk-heading-l">Consultation summary</h1>
 
+        <p class="govuk-body">Read our summary of the consultation and respond to it on the Summary and response tab. The advice from organisations and the comments from the public are on the other tabs, in full.</p>
+
         {% set summaryHtml %}{% include "./_summary-content.html" %}{% endset %}
         {% set organisationsHtml %}{% include "./_organisations-content.html" %}{% endset %}
         {% set publicCommentsHtml %}{% include "./_public-comments-content.html" %}{% endset %}

@@ -126,22 +126,30 @@ module.exports = function (router) {
   }
 
   // The case officer's summary, as MAS sends it: plain text, one paragraph
-  // per item, with the dates filled in on the day it was sent. Headings are
-  // lines of their own, as the case officer typed them, so they are shown
-  // as paragraphs too.
+  // per item, with no bullets or other formatting. Headings are lines of
+  // their own, as the case officer typed them, so they are shown as
+  // paragraphs too.
   //
-  // MAS's summary ends with What happens next and the date to reply by.
-  // That is left out here: the page already gives the deadline and how to
-  // respond, so the case officer does not need to write it.
-  function summary(s) {
+  // Written the way the business intends: MMO's consideration of each
+  // issue, what it intends to do and anything the applicant needs to answer,
+  // without repeating the consultee advice, which the applicant can read in
+  // full. Nothing is asked for as a document. It is not the summary in MAS,
+  // which is shorter and ends with a date to reply by. The page gives the
+  // deadline, so the case officer does not need to.
+  function summary() {
     return [
-      `Thank you for your application to repair the Bude outfall pipe on Summerleaze Beach. Consultation closed on ${longDate(s.startedOffset + CONSULTATION_PERIOD)}. We asked 5 organisations for advice, told Cornwall Council about the application and received 13 comments from the public.`,
-      'Advice from consultees',
-      'Our Hayle coastal office, the Maritime and Coastguard Agency and Cornwall Inshore Fisheries and Conservation Authority have no objection. We expect to add licence conditions on keeping the slipway clear, leaving nothing on the beach and telling mariners about the works.',
-      'The Environment Agency objects until it has seen a pollution prevention plan. Please send us a plan covering surface water, concrete and cement washout, refuelling and where plant will be kept.',
-      'Natural England did not respond by the closing date.',
-      'Comments from the public',
-      'Most comments were about noise and working hours, access to the beach, the Sea Pool and the car park, and wildlife. We intend to limit use of the hydraulic breaker to 8am to 6pm on weekdays. Please confirm where the site compound will go, how you will keep a route to the Sea Pool open, and whether the repair changes what is discharged after heavy rain.'
+      'Pollution of the bathing water and the sea',
+      'The Environment Agency objects to the application until it has seen a pollution prevention plan. We agree a plan is needed. Wet concrete is being poured on a beach next to a designated bathing water, and your application does not say how flows in the pipe will be managed while the joints are open. If we grant a licence, we intend to add a condition requiring you to send us a pollution prevention plan for approval at least 4 weeks before work starts. It will need to cover surface water in the pipe, concrete and cement washout, refuelling, and where plant will be kept. We also intend to require the works to be finished before the bathing water season starts on 15 May 2027.',
+      'Working hours and noise',
+      'Many people who live and stay near the beach are concerned about the hydraulic breaker, especially early starts. We intend to add a condition limiting use of the breaker to 8am to 6pm on weekdays, with no weekend working, and requiring you to tell nearby residents which days it will be used at least a week ahead.',
+      'Using the slipway and the beach',
+      'Our Hayle coastal office, Cornwall Inshore Fisheries and Conservation Authority and several members of the public raised the shared use of the slipway and the beach. We intend to add conditions to keep the slipway clear, with a marshal when plant is moving, to keep a route open along the beach and to the Sea Pool while work is under way, and to check that no concrete or steel is left on the beach when the works are finished. We will also add an advisory to keep the slipway clear when the crab and lobster boats are launching or landing, and to put up a notice for bait diggers.',
+      'Navigation',
+      'The Maritime and Coastguard Agency has no objection. We intend to add conditions requiring you to tell the UK Hydrographic Office about the repaired outfall and to ask Bude Harbour Authority to issue a local notice to mariners. We do not think the lit marker post the agency recommended is needed at this height, and we are discussing this with them.',
+      'Wildlife',
+      'Natural England did not respond. We have considered the effect on the Hartland Point to Tintagel Marine Conservation Zone and do not think the works will affect it, as they keep off its rock features. We intend to add an advisory to avoid using the breaker around high tide while birds are roosting on the breakwater, and to keep people and plant off the breakwater.',
+      'Your response',
+      'In your response, please tell us where in Summerleaze car park the site compound will go, as several people asked about the level parking spaces near the slipway. You can also comment on any of the conditions and advisories above. We will take your response into account when we make our decision.'
     ];
   }
 
@@ -447,7 +455,7 @@ module.exports = function (router) {
     const draftJustSaved = Boolean(req.session.data['consultation-summary-draft-just-saved']);
     delete req.session.data['consultation-summary-draft-just-saved'];
     const locals = Object.assign(taskLocals(req, 'summary'), {
-      summary: summary(s),
+      summary: summary(),
       draftJustSaved,
       tabs,
       errors: errors || {}
