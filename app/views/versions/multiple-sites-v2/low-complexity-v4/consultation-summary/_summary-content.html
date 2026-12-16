@@ -1,0 +1,119 @@
+{# The summary content, in both versions: on its own page (summary.html) and in a tab (tabs.html) #}
+{% from "./_macros.html" import textParagraphs, backToTop %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+<h2 class="govuk-heading-m">Summary of consultee responses and public comments</h2>
+
+{% if responded %}
+    {{ govukInsetText({
+        text: "Your response was sent on " + responseDate + " by Kerenza Hocking"
+    }) }}
+{% elif deadlinePassed %}
+    {{ govukInsetText({
+        text: "The deadline to respond to this summary was " + deadline + ". We did not receive a response from you."
+    }) }}
+{% endif %}
+
+<p class="govuk-body">We sent you this summary on {{ sentDate }}.{% if canRespond and not extendedDays %} You can respond until {{ deadline }}.{% endif %}</p>
+
+{% if canRespond and extendedDays %}
+    {{ govukInsetText({
+        text: "We have given you more time. You can now respond until " + deadline + "."
+    }) }}
+{% endif %}
+
+{% for paragraph in summary %}
+<p class="govuk-body">{{ paragraph }}</p>
+{% endfor %}
+
+{% if canRespond %}
+
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+<form action="summary-router" method="post" novalidate>
+
+    {% set commentsHtml %}
+        {{ govukTextarea({
+            name: "consultation-summary-comments",
+            id: "consultation-summary-comments",
+            rows: 8,
+            label: { text: "Your comments" },
+            hint: { text: "Enter up to 2,000 characters" },
+            value: comments,
+            errorMessage: { text: errors.comments } if errors.comments
+        }) }}
+    {% endset %}
+
+    {{ govukRadios({
+        name: "consultation-summary-comment",
+        idPrefix: "consultation-summary-comment",
+        fieldset: {
+            legend: {
+                text: "Do you have any comments on the consultation summary?",
+                classes: "govuk-fieldset__legend--m"
+            }
+        },
+        hint: { text: "If you do not have any comments, select ‘No’ and send your response. We can then carry on with your application without waiting until " + deadline + ". If you need more time, contact your case officer before that date." },
+        errorMessage: { text: errors.comment } if errors.comment,
+        items: [
+            {
+                value: "yes",
+                text: "Yes",
+                checked: comment == 'yes',
+                conditional: { html: commentsHtml }
+            },
+            {
+                value: "no",
+                text: "No",
+                checked: comment == 'no'
+            }
+        ]
+    }) }}
+
+    <div class="govuk-button-group">
+        {{ govukButton({
+            text: "Send response",
+            name: "action",
+            value: "send"
+        }) }}
+        {% if not tabs %}
+        {{ govukButton({
+            text: "Save draft",
+            name: "action",
+            value: "draft",
+            classes: "govuk-button--secondary"
+        }) }}
+        {% endif %}
+    </div>
+
+</form>
+
+{% elif responded %}
+
+<h2 class="govuk-heading-m">Your response</h2>
+
+{% set commentsHtml %}
+{% for paragraph in commentParagraphs %}
+<p class="govuk-body{% if loop.last %} govuk-!-margin-bottom-0{% endif %}">{{ paragraph }}</p>
+{% endfor %}
+{% endset %}
+
+{{ govukSummaryList({
+    rows: [
+        {
+            key: { text: "Do you have any comments on the consultation summary?" },
+            value: { text: "Yes" if comment == 'yes' else "No" }
+        },
+        {
+            key: { text: "Your comments" },
+            value: { html: commentsHtml }
+        } if comment == 'yes'
+    ] | select
+}) }}
+
+{% endif %}
+

@@ -1,0 +1,17 @@
+{# Error summary or Your draft has been saved, above the caption, in both versions #}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% if errors.comment or errors.comments %}
+    {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+            { text: errors.comment, href: "#consultation-summary-comment" } if errors.comment,
+            { text: errors.comments, href: "#consultation-summary-comments" } if errors.comments
+        ] | select
+    }) }}
+{% elif draftJustSaved %}
+    {{ govukNotificationBanner({
+        type: "success",
+        text: "Your draft has been saved"
+    }) }}
+{% endif %}

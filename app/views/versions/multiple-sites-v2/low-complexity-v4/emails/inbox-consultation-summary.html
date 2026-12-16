@@ -1,7 +1,7 @@
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
 {% block pageTitle %}
-  Inbox - Sam Evans
+  Inbox - Kerenza Hocking
 {% endblock %}
 
 {% set inboxHref = "inbox-consultation-summary" %}
@@ -15,11 +15,10 @@
 
 {% block content %}
 
-{% set inboxStage = "consultation-summary" %}
 {% set emailHref = "consultation-summary" %}
-{% set emailSubject = "Your marine licence application MLA/2026/10020 – consultation summary" %}
-{% set emailPreview = "Dear Sam Evans, The consultation on your application MLA/2026/10020 has closed." %}
+{% set emailSubject = "Consultation summary: MLA/2026/10016, Bude outfall pipe repair" %}
+{% set emailPreview = "Dear Kerenza Hocking, The consultation on your application MLA/2026/10016, Bude outfall pipe repair, has closed." %}
 {% set emailTime = "09:12" %}
-{% include "./_inbox-dawlish.html" %}
+{% include "./_inbox-bude.html" %}
 
 {% endblock %}

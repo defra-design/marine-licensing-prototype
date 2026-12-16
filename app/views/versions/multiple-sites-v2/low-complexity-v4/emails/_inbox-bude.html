@@ -1,0 +1,106 @@
+{#
+  Mock inbox for the Bude outfall pipe repair consultation summary, for
+  Kerenza Hocking at Atlantic Coast Utilities Ltd (the applicant in MAS).
+  The inbox page sets:
+    inboxHref      - this inbox, for the mail chrome
+    emailHref      - the new MMO email this inbox opens
+    emailSubject, emailPreview, emailTime
+  Earlier MMO emails for the same application show as read, and are not
+  links.
+#}
+
+{% include "./_inbox-styles.html" %}
+
+<div class="mail">
+  <div class="mail__body">
+
+    <nav class="mail__rail" aria-label="Folders">
+      <div class="mail__account">
+        <div class="mail__account-name">Kerenza Hocking</div>
+        <div class="mail__account-org">Atlantic Coast Utilities Ltd</div>
+      </div>
+      <ul class="mail__folders">
+        <li class="mail__folder mail__folder--current">
+          <span>Inbox</span>
+          <span class="mail__folder-count">2</span>
+        </li>
+        <li class="mail__folder"><span>Sent</span></li>
+        <li class="mail__folder"><span>Drafts</span></li>
+        <li class="mail__folder"><span>Archive</span></li>
+        <li class="mail__folder"><span>Deleted</span></li>
+      </ul>
+    </nav>
+
+    <div class="mail__list">
+
+      <div class="mail__list-header">
+        <h1>Inbox</h1>
+        <span>2 unread</span>
+      </div>
+
+      <a class="mail__msg mail__msg--unread" href="{{ emailHref }}">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Marine Management Organisation</span>
+          <span class="mail__msg-date">{{ emailTime }}</span>
+        </div>
+        <div class="mail__msg-subject">{{ emailSubject }}</div>
+        <div class="mail__msg-preview">{{ emailPreview }}</div>
+      </a>
+
+      <div class="mail__msg mail__msg--unread">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Kernow Civils Ltd</span>
+          <span class="mail__msg-date">{{ -1 | inboxDate }}</span>
+        </div>
+        <div class="mail__msg-subject">Summerleaze outfall – programme for March</div>
+        <div class="mail__msg-preview">Attached is our draft programme, worked around the low tides. We are still waiting on the licence before we can book the excavator.</div>
+      </div>
+
+      <div class="mail__msg">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Bude Harbour Master</span>
+          <span class="mail__msg-date">{{ -4 | inboxDate }}</span>
+        </div>
+        <div class="mail__msg-subject">Use of Summerleaze slipway</div>
+        <div class="mail__msg-preview">Confirming we are happy for your plant to use the slipway at low tide in March and April, with a marshal.</div>
+      </div>
+
+      <div class="mail__msg">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Bude-Stratton Town Council</span>
+          <span class="mail__msg-date">{{ -8 | inboxDate }}</span>
+        </div>
+        <div class="mail__msg-subject">Site compound in Summerleaze car park</div>
+        <div class="mail__msg-preview">Thank you for your letter. We have agreed in principle that you can use part of the car park for your compound.</div>
+      </div>
+
+      <div class="mail__msg">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Met Office Weather Warnings</span>
+          <span class="mail__msg-date">{{ -11 | inboxDate }}</span>
+        </div>
+        <div class="mail__msg-subject">Yellow warning of wind – Cornwall coast</div>
+        <div class="mail__msg-preview">Gusts of 50 to 60 mph are expected along exposed coastal stretches. Take care near the water.</div>
+      </div>
+
+      <div class="mail__msg">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Marine Management Organisation</span>
+          <span class="mail__msg-date">{{ -38 | inboxDate }}</span>
+        </div>
+        <div class="mail__msg-subject">Your marine licence application MLA/2026/10016 – site notice update</div>
+        <div class="mail__msg-preview">Dear Kerenza Hocking, Your application MLA/2026/10016 now needs a site notice.</div>
+      </div>
+
+      <div class="mail__msg">
+        <div class="mail__msg-top">
+          <span class="mail__msg-from">Marine Management Organisation</span>
+          <span class="mail__msg-date">{{ -40 | inboxDate }}</span>
+        </div>
+        <div class="mail__msg-subject">Your marine licence application MLA/2026/10016 – withholding information update</div>
+        <div class="mail__msg-preview">Dear Kerenza Hocking, You have a notification about your request to withhold information from your marine licence application MLA/2026/10016.</div>
+      </div>
+
+    </div>
+  </div>
+</div>

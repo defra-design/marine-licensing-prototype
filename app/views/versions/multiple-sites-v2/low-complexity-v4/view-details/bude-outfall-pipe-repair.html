@@ -1,0 +1,169 @@
+{% extends "../../layouts/low-complexity-v4.html" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "moj/components/sub-navigation/macro.njk" import mojSubNavigation %}
+{% import "versions/multiple-sites-v2/low-complexity-v4/view-details/includes/view-details-cards.html" as cards with context %}
+
+{#
+  The applicant's View details page for the Bude outfall pipe repair
+  (low-complexity-v4-consultation-summary.js), the same case as in MAS. Split
+  into pages with MOJ sub navigation, as on the Dart page, using the same
+  cards.
+
+  Updates and tasks: the withholding information notification and the site
+  notice came before consultation, so they are done. Respond to the
+  consultation summary is In progress once they save a draft, Completed
+  once they respond, or Closed if the deadline passes without a response.
+#}
+
+{% block header %}
+{% from "versions/multiple-sites-v2/low-complexity-v4/includes/service-navigation.html" import lcmlV4Header with context %}
+{{ lcmlV4Header() }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% include "../../includes/phase-banner.html" %}
+    {% if data['organisation-name'] %}
+        {% include "../../includes/organisation-switcher.html" %}
+    {% endif %}
+    {% if backLink %}
+    <a class="govuk-back-link govuk-link--no-visited-state" href="{{ backLink.href }}" style="margin-bottom: 0;">{{ backLink.text }}</a>
+    {% endif %}
+{% endblock %}
+
+{% block pageTitle %}
+    {% if current.slug !== "overview" %}{{ current.heading }} – {% endif %}{{ application.applicationName }} - Get permission for marine work
+{% endblock %}
+
+{# Back to the top of the page, at the reference number above the application name #}
+{% macro backToTop() %}
+<p class="govuk-body govuk-!-margin-bottom-8"><a class="govuk-link govuk-link--no-visited-state" href="#top">Back to top</a></p>
+{% endmacro %}
+
+{# Links down to each category on the page. A bold paragraph, not a
+   heading, so it does not add a level under the page's h2 #}
+{% macro onThisPage(items) %}
+<nav aria-label="On this page">
+    <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">On this page</p>
+    <ul class="govuk-list">
+        {% for item in items %}
+        <li><a class="govuk-link govuk-link--no-visited-state" href="#{{ item.id }}">{{ item.text }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endmacro %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        <span class="govuk-caption-l" id="top">{{ application.reference }}</span>
+        <h1 class="govuk-heading-l">{{ application.applicationName }}</h1>
+
+        {{ mojSubNavigation({
+            label: "Application sections",
+            items: pages
+        }) }}
+
+        {% if current.slug === 'overview' %}
+        <h2 class="govuk-heading-m">Updates and tasks</h2>
+        <ul class="govuk-task-list">
+            <li class="govuk-task-list__item govuk-task-list__item--with-link">
+                <div class="govuk-task-list__name-and-hint">
+                    <a class="govuk-link govuk-task-list__link govuk-link--no-visited-state" href="#" aria-describedby="withhold-information-status">
+                        Notification about withholding information
+                    </a>
+                </div>
+                <div class="govuk-task-list__status" id="withhold-information-status">
+                    Read
+                </div>
+            </li>
+            <li class="govuk-task-list__item govuk-task-list__item--with-link">
+                <div class="govuk-task-list__name-and-hint">
+                    <a class="govuk-link govuk-task-list__link govuk-link--no-visited-state" href="#" aria-describedby="site-notice-status">
+                        Display a site notice
+                    </a>
+                </div>
+                <div class="govuk-task-list__status" id="site-notice-status">
+                    Completed
+                </div>
+            </li>
+            <li class="govuk-task-list__item govuk-task-list__item--with-link">
+                <div class="govuk-task-list__name-and-hint">
+                    <a class="govuk-link govuk-task-list__link govuk-link--no-visited-state" href="../consultation-summary/summary" aria-describedby="consultation-summary-status">
+                        Respond to the consultation summary
+                    </a>
+                </div>
+                <div class="govuk-task-list__status" id="consultation-summary-status">
+                    {% if data['bude-task-status'] == 'Incomplete' %}
+                    <strong class="govuk-tag govuk-tag--red">Incomplete</strong>
+                    {% else %}
+                    {{ data['bude-task-status'] }}
+                    {% endif %}
+                </div>
+            </li>
+        </ul>
+        {% endif %}
+
+        <h2 class="govuk-heading-m">{{ current.heading }}</h2>
+
+        {% if current.slug === "overview" %}
+
+        {{ cards.overview(application, 3) }}
+        {{ cards.details(application, 3) }}
+
+        {% elif current.slug === "sites" %}
+
+        {% for site in application.sites %}
+        {{ cards.site(site, loop.index, 3) }}
+        {% endfor %}
+
+        {# Links down to each category and the supporting documents, with a
+           Back to top link after each #}
+        {% elif current.slug === "marine-plan-policies" %}
+
+        {% set policyLinks = [] %}
+        {% for group in application.policyGroups %}
+        {% set policyLinks = (policyLinks.push({ id: "policies-" + group.category | lower, text: group.category }), policyLinks) %}
+        {% endfor %}
+        {% if application.supportingDocuments.length %}
+        {% set policyLinks = (policyLinks.push({ id: "supporting-documents", text: "Supporting documents" }), policyLinks) %}
+        {% endif %}
+        {{ onThisPage(policyLinks) }}
+        {% for group in application.policyGroups %}
+        {{ cards.policies(group, documentsByPolicy, 3) }}
+        {{ backToTop() }}
+        {% endfor %}
+        {% if application.supportingDocuments.length %}
+        <div id="supporting-documents">
+        {% for document in application.supportingDocuments %}
+        {{ cards.supportingDocument(document, loop.index, 3) }}
+        {% endfor %}
+        {{ backToTop() }}
+        </div>
+        {% endif %}
+
+        {% elif current.slug === "water-framework-directive" %}
+
+        {{ cards.wfd(application, 3) }}
+
+        {% elif current.slug === "other-permissions" %}
+
+        {{ cards.otherPermissions(application, 3) }}
+
+        {% elif current.slug === "fee-and-invoicing" %}
+
+        {{ cards.fee(application, 3) }}
+        {{ cards.invoicing(application, 3) }}
+
+        {% elif current.slug === "sharing" %}
+
+        {{ cards.sharing(application, 3) }}
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
