@@ -1,0 +1,17 @@
+{# The public-comments content, in both versions: on its own page (public-comments.html) and in a tab (tabs.html) #}
+{% from "./_macros.html" import textParagraphs, backToTop %}
+
+
+<h2 class="govuk-heading-m">Comments from the public</h2>
+
+<p class="govuk-body">We received {{ publicComments.length }} comments from members of the public. Each comment is shown in full, as we received it. We have removed the names and contact details of the people who sent them.</p>
+
+{% for comment in publicComments %}
+<hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+<h3 class="govuk-heading-s govuk-!-margin-bottom-1">Comment {{ comment.number }}</h3>
+<p class="govuk-body govuk-hint">Public representative, received {{ comment.date }}</p>
+{{ textParagraphs(comment.paragraphs) }}
+{% endfor %}
+
+<p class="govuk-body govuk-!-margin-top-6"><a class="govuk-link govuk-link--no-visited-state" href="#top">Back to top</a></p>
+

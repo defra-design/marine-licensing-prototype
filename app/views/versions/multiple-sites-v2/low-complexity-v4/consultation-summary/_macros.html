@@ -1,0 +1,22 @@
+{#
+  Shared by the consultation summary pages, both versions
+#}
+
+{# Paragraphs from MAS, with any list in them as a bulleted list #}
+{% macro textParagraphs(paragraphs) %}
+{% for paragraph in paragraphs %}
+<p class="govuk-body">{{ paragraph.text }}</p>
+{% if paragraph.bullets.length %}
+<ul class="govuk-list govuk-list--bullet">
+    {% for bullet in paragraph.bullets %}
+    <li>{{ bullet }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{# Back to the top of the page, at the reference number above the h1 #}
+{% macro backToTop() %}
+<p class="govuk-body govuk-!-margin-bottom-8"><a class="govuk-link govuk-link--no-visited-state" href="#top">Back to top</a></p>
+{% endmacro %}

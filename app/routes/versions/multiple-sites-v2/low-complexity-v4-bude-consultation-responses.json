@@ -1,0 +1,149 @@
+{
+  "consultees": [
+    {
+      "id": "bude-ea",
+      "name": "Environment Agency",
+      "type": "Request for advice",
+      "asked": "We would like your advice on whether the works comply with the Water Framework Directive, based on the applicant’s WFD assessment, and on the risk to the Bude Summerleaze bathing water from pouring concrete on the beach.",
+      "day": 11,
+      "by": "Daniel Harvey",
+      "response": [
+        "Thank you for consulting the Environment Agency. We object to the application as submitted, because there is not enough information to show that the works will not cause pollution of the Cornwall North coastal water body or the Bude Summerleaze bathing water.",
+        "The WFD assessment (bude-outfall-wfd-assessment.pdf) does not explain: • how surface water flowing down the pipe will be managed while the 4 joints are open, for example by over-pumping or a temporary bypass, and what happens if heavy rain is forecast • how wet concrete, cement washout water and high pH run-off will be kept out of the sea when the tide returns, given that each length is poured on the beach • where plant will be refuelled and how spills will be dealt with on the beach.",
+        "We would remove our objection if the applicant provides a pollution prevention plan covering these points. We would then expect the licence to include conditions requiring the works to be carried out in line with that plan and to be finished before the bathing water season starts on 15 May 2027.",
+        "Please note that the bathing water at Bude Summerleaze is currently classified as good. Any pollution incident during the works must be reported to us straight away on our incident hotline."
+      ]
+    },
+    {
+      "id": "bude-mmo",
+      "name": "Hayle Marine Management Organisation Coastal Office",
+      "type": "Request for advice",
+      "asked": "We would like your advice on any local knowledge of the site, including fishing, and on how the works could affect other users of the beach.",
+      "day": 6,
+      "by": "Jenna Trevithick",
+      "response": [
+        "Thank you for consulting the Hayle Coastal Office. We have no objection to the works.",
+        "We know the site well. Summerleaze is a busy beach with surfers, swimmers and the Sea Pool, even in March and April, and the slipway is shared with the lifeguards and the 2 crab and lobster boats that launch from Bude. We recommend that plant only uses the slipway when it is clear, with a marshal, as the applicant proposes.",
+        "The end of the outfall is covered at high water. Once the works are finished, the applicant should check that no broken concrete or steel has been left on the beach or around the pipe.",
+        "The local office for this licence should be the Hayle Coastal Office."
+      ]
+    },
+    {
+      "id": "bude-mca",
+      "name": "Maritime and Coastguard Agency",
+      "type": "Request for advice",
+      "asked": "We would like your advice on whether the works or the repaired outfall are a risk to navigation, and any measures you would recommend.",
+      "day": 3,
+      "by": "Alex Byrne",
+      "response": [
+        "The MCA has no objection to the works, which are carried out from the beach at low water.",
+        "The seaward end of the outfall is covered at high water and could be a hazard to small craft, surfers and swimmers using Summerleaze. We recommend that the licence holder: • installs a lit marker post at the seaward end of the outfall, with a light characteristic agreed with Trinity House • tells the UK Hydrographic Office about the repaired outfall so that charts can be updated • asks Bude Harbour Authority to issue a local notice to mariners before the works start."
+      ]
+    },
+    {
+      "id": "bude-ifca",
+      "name": "Cornwall Inshore Fisheries and Conservation Authority",
+      "type": "Request for advice",
+      "asked": "We would like your advice on any effect on fishing, potting boats launching from Bude, or bait digging near the outfall.",
+      "day": 10,
+      "by": "Robert Penhale",
+      "response": [
+        "Thank you for consulting Cornwall IFCA. We have no objection to the works.",
+        "Two crab and lobster boats launch from the Summerleaze slipway between April and October. Working in March and April, at low tide, should not stop them launching, but the contractor should keep the slipway clear when the boats are going out or coming back in.",
+        "There is some bait digging for lugworm on the lower beach near the outfall. We recommend that the applicant puts up a notice at the top of the slipway explaining where the works are and how long they will last."
+      ]
+    },
+    {
+      "id": "bude-ne",
+      "name": "Natural England",
+      "type": "Request for advice",
+      "asked": "We would like your advice on any effect on the Hartland Point to Tintagel Marine Conservation Zone, and on the birds that feed and roost on the beach and the breakwater over the winter."
+    },
+    {
+      "id": "bude-cornwall",
+      "name": "Cornwall Council",
+      "type": "Application notification",
+      "status": "No response needed"
+    }
+  ],
+  "comments": [
+    {
+      "name": "Helen Treloar",
+      "email": "helen.treloar@example.com",
+      "day": 2,
+      "text": "I live on Summerleaze Crescent, directly above the beach. A hydraulic breaker on concrete is extremely loud and the sound bounces off the cliffs. The application says work could start at 7am on some days. That is far too early in a residential area. Please make the earliest start 8am, and no breaking out before 9am."
+    },
+    {
+      "name": "Sue Batten",
+      "email": "sue.batten@example.com",
+      "day": 3,
+      "text": "A group of about 30 of us swim in the Sea Pool every morning, all year round. Several of our members use the Summerleaze slipway because they can’t manage the steps. If the slipway is blocked by diggers we can’t get down. Can someone confirm the slipway will stay open for people on foot?"
+    },
+    {
+      "name": "Alan Pascoe",
+      "email": "alan.pascoe@example.com",
+      "day": 4,
+      "text": "I lead rock pooling walks at Barrel Rock for the local wildlife group. The rock pools there are some of the best on this coast, with snakelocks anemones, shore crabs and blennies. The application says the excavator will stay on the sand, which is good, but I would like to see this written into the licence. I am also worried about cement getting into the pools when the tide comes in."
+    },
+    {
+      "name": "Mark Jenkins",
+      "email": "mark.jenkins@example.com",
+      "day": 5,
+      "text": "We run 3 holiday apartments overlooking Summerleaze. March is quieter but we still have guests, mostly couples who come for peace and quiet. Three weeks of a breaker and a digger reversing with a beeper is going to mean bad reviews. Please limit the noisiest work to the middle of the day and make sure there is no weekend working at all."
+    },
+    {
+      "name": "Brian Edwards",
+      "email": "brian.edwards@example.com",
+      "day": 6,
+      "text": "Fully support this. My grandson cut his foot on the rusty steel sticking out of the broken concrete in August. It should have been fixed months ago."
+    },
+    {
+      "name": "Ian Coombe",
+      "email": "ian.coombe@example.com",
+      "day": 7,
+      "text": "Where exactly will the site compound go in Summerleaze car park? The spaces near the slipway are the only level ones, and they are used by disabled drivers and people with prams. I don’t object to the repair but please don’t take those spaces."
+    },
+    {
+      "name": "Gill Penrose",
+      "email": "gill.penrose@example.com",
+      "day": 9,
+      "text": "7am for a concrete breaker is not acceptable. 9am at the earliest please."
+    },
+    {
+      "name": "Jo Whitfield",
+      "email": "jo.whitfield@example.com",
+      "day": 10,
+      "text": "I count the birds at Bude for the Wetland Bird Survey. Purple sandpipers roost on the breakwater over high tide until the end of March, and turnstones feed right along the tideline at Summerleaze. March is still winter for these birds. Can the contractor avoid using the breaker around high tide when the birds are closest, and keep people and machines off the breakwater?"
+    },
+    {
+      "name": "Pauline Stacey",
+      "email": "pauline.stacey@example.com",
+      "day": 11,
+      "text": "What I want to know is when South West Water is going to stop pumping sewage into the sea at Bude every time it rains. My grandchildren were ill after swimming last summer. And the toilets at Summerleaze are locked all winter, which is a disgrace for a town that depends on visitors."
+    },
+    {
+      "name": "Rachel Moyle",
+      "email": "rachel.moyle@example.com",
+      "day": 12,
+      "text": "I surf and walk my dog on Summerleaze most days. At mid tide the beach by the outfall is quite narrow. If the fenced area goes right down to the water, how will people get along the beach towards Crooklets? Please leave a gap or put in a marked route around it."
+    },
+    {
+      "name": "Tony Hughes",
+      "email": "tony.hughes@example.com",
+      "day": 14,
+      "text": "I work nights at the hospital and sleep during the day. My flat faces the beach. I accept the work has to happen, but could the contractor publish which days they will be using the breaker, so I can plan around it? Even a week’s notice would help."
+    },
+    {
+      "name": "Sam Rowe",
+      "email": "sam.rowe@example.com",
+      "day": 16,
+      "text": "Wet concrete is toxic to marine life. Pouring 15 cubic metres of it on a beach that the tide covers twice a day seems like a really bad idea, especially inside a Marine Conservation Zone. Why can’t they use precast concrete sections made off site instead? I’d like the applicant to explain why they haven’t."
+    },
+    {
+      "name": "Liam Carter",
+      "email": "liam.carter@example.com",
+      "day": 18,
+      "text": "Is this the pipe that runs brown after heavy rain? If so, will the repair stop that happening? I also wanted to ask whether the Sea Pool will need to be drained or closed while the work is going on."
+    }
+  ]
+}

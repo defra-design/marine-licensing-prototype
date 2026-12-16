@@ -1,15 +1,16 @@
 {% extends "../../layouts/email.html" %}
 
 {% block pageTitle %}
-  Email - Your marine licence application MLA/2026/10020 – consultation summary
+  Email - Your marine licence application MLA/2026/10016 – consultation summary
 {% endblock %}
 
-{% set inboxHref = "inbox-consultation-summary-info" if info else "inbox-consultation-summary" %}
+{% set inboxHref = "inbox-consultation-summary" %}
 
 {% block header %}
   {% include "./_mail-chrome.html" %}
-  {% set messageSubject = "Your marine licence application MLA/2026/10020 – consultation summary" %}
+  {% set messageSubject = "Your marine licence application MLA/2026/10016 – consultation summary" %}
   {% set messageDate = "Today at 09:12" %}
+  {% set messageTo = "Kerenza Hocking" %}
   {% include "./_message-header.html" %}
   {{ govukHeader({
     homepageUrl: "/",
@@ -48,15 +49,10 @@ h2 {
 </style>
 
 
-<p>Dear Sam Evans,</p>
+<p>Dear Kerenza Hocking,</p>
 
-{% if info %}
-<p>The consultation on your application MLA/2026/10020 has closed. We have written a summary of the advice and comments we received, and what we will do about them.</p>
-<p>The summary is for your information. You do not need to respond to it.</p>
-{% else %}
-<p>The consultation on your application MLA/2026/10020 has closed. We have written a summary of the consultee responses and public comments we received, and what we will do about them.</p>
+<p>The consultation on your application MLA/2026/10016 has closed. We have written a summary of the consultee responses and public comments we received, and what we will do about them. You can also read the responses and comments in full.</p>
 <p>You can respond to the summary until {{ deadline }}.</p>
-{% endif %}
 
 <p><a href="sign-in-consultation-summary">Sign in to read the summary</a></p>
 

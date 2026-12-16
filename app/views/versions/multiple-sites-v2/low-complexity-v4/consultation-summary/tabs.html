@@ -1,0 +1,81 @@
+{% extends "../../layouts/low-complexity-v4.html" %}
+
+{% from "govuk/components/tabs/macro.njk" import govukTabs %}
+
+{#
+  Version 2 of the Respond to the consultation summary task, the default: Summary and
+  response, Organisations and Public comments as GOV.UK tabs, all on one
+  page. Switching tabs does not leave the page, so anything typed in the
+  form is kept without Save draft. On small screens GOV.UK shows the 3
+  sections one after another, with links to each at the top.
+
+  The content is the same as version 1 (summary.html, organisations.html,
+  public-comments.html), from the same _*-content.html includes.
+#}
+
+{% block header %}
+{% from "versions/multiple-sites-v2/low-complexity-v4/includes/service-navigation.html" import lcmlV4Header with context %}
+{{ lcmlV4Header() }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% include "../../includes/phase-banner.html" %}
+    {% if data['organisation-name'] %}
+        {% include "../../includes/organisation-switcher.html" %}
+    {% endif %}
+    <a class="govuk-back-link govuk-link--no-visited-state" href="{{ applicationPath }}">Back</a>
+{% endblock %}
+
+{% block pageTitle %}
+    {% if errors.comment or errors.comments %}Error: {% endif %}Consultation summary - Get permission for marine work
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        {% include "./_summary-messages.html" %}
+    </div>
+</div>
+
+{# Full width, so the 3 tabs sit in a row. The standard GOV.UK tabs, with
+   nothing added: the panels are full width too. #}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        <span class="govuk-caption-l" id="top">{{ application.reference }} – {{ application.applicationName }}</span>
+        <h1 class="govuk-heading-l">Consultation summary</h1>
+
+        {% set summaryHtml %}{% include "./_summary-content.html" %}{% endset %}
+        {% set organisationsHtml %}{% include "./_organisations-content.html" %}{% endset %}
+        {% set publicCommentsHtml %}{% include "./_public-comments-content.html" %}{% endset %}
+
+        {{ govukTabs({
+            items: [
+                {
+                    label: pages[0].text,
+                    id: "summary-and-response",
+                    panel: { html: summaryHtml }
+                },
+                {
+                    label: pages[1].text,
+                    id: "organisations",
+                    panel: { html: organisationsHtml }
+                },
+                {
+                    label: pages[2].text,
+                    id: "public-comments",
+                    panel: { html: publicCommentsHtml }
+                }
+            ]
+        }) }}
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+    {{ super() }}
+    {% include "./_version-switcher.html" %}
+{% endblock %}

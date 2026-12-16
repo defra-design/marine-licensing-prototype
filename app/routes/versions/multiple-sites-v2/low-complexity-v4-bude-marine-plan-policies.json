@@ -1,0 +1,321 @@
+{
+  "planArea": "South West Marine Plan",
+  "categories": [
+    {
+      "name": "Cross-cutting",
+      "policies": [
+        {
+          "code": "SW-CC-1",
+          "topic": "Climate change",
+          "label": "South West Climate change 1 (SW-CC-1)",
+          "policyInfo": "Proposals that conserve, restore or enhance habitats that provide flood defence or carbon sequestration will be supported. Proposals that may have significant adverse impacts on habitats that provide a flood defence or carbon sequestration ecosystem service must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant d) compensate for significant adverse impacts that cannot be mitigated.",
+          "consideration": [
+            "There are no saltmarsh, seagrass beds or other habitats that provide flood defence or carbon storage on Summerleaze Beach. The works are on open sand and do not affect any such habitat."
+          ]
+        },
+        {
+          "code": "SW-CC-3",
+          "topic": "Climate change",
+          "label": "South West Climate change 3 (SW-CC-3)",
+          "policyInfo": "Proposals in the south west marine plan areas, and adjacent marine plan areas, that are likely to have significant adverse impacts on coastal change, or on climate change adaptation measures inside and outside of the proposed project areas, should only be supported if they can demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant.",
+          "consideration": [
+            "The repaired outfall will be the same length, width and height as now, so it will not change how sand moves along the beach. The new surround is designed to stand up to bigger storms and higher sea levels."
+          ]
+        },
+        {
+          "code": "SW-CO-1",
+          "topic": "Co-existence",
+          "label": "South West Co-existence 1 (SW-CO-1)",
+          "policyInfo": "Proposals that optimise the use of space and incorporate opportunities for co-existence and co-operation with existing activities will be supported. Proposals that may have significant adverse impacts on, or displace, existing activities must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant. If it is not possible to mitigate significant adverse impacts, proposals must state the case for proceeding.",
+          "consideration": [
+            "The working area is fenced off around the end of the outfall, about 40 metres by 10 metres, and only during the works. The rest of the beach, the Sea Pool and the slipway stay open. We have agreed the dates with Bude Harbour so the work does not clash with boats using the slipway."
+          ]
+        },
+        {
+          "code": "SW-CE-1",
+          "topic": "Cumulative effects",
+          "label": "South West Cumulative effects 1 (SW-CE-1)",
+          "policyInfo": "Proposals which may have adverse cumulative effects with other existing, authorised, or reasonably foreseeable proposals must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse cumulative and/or in-combination effects so they are no longer significant.",
+          "consideration": [
+            "We checked the public register and asked Cornwall Council and Bude Harbour. No other works are planned on Summerleaze Beach in March or April 2027. The Sea Pool’s annual clean is done in May, after we finish."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Economic",
+      "policies": [
+        {
+          "code": "SW-AQ-2",
+          "topic": "Aquaculture",
+          "label": "South West Aquaculture 2 (SW-AQ-2)",
+          "policyInfo": "Proposals enabling the provision of infrastructure for sustainable aquaculture and related industries will be supported.",
+          "consideration": [
+            "The works do not provide or affect any aquaculture infrastructure."
+          ]
+        },
+        {
+          "code": "SW-CAB-1",
+          "topic": "Cables",
+          "label": "South West Cables 1 (SW-CAB-1)",
+          "policyInfo": "Preference should be given to proposals for cable installation where the method of protection is burial. Where burial is not achievable, decisions should take account of protection measures for the cable that may be proposed by the applicant. Where burial or protection measures are not appropriate, proposals should state the case for proceeding without those measures.",
+          "consideration": [
+            "No cables are being installed."
+          ]
+        },
+        {
+          "code": "SW-DD-2",
+          "topic": "Dredging and disposal",
+          "label": "South West Dredging and disposal 2 (SW-DD-2)",
+          "policyInfo": "Proposals that cause significant adverse impacts on licensed disposal sites should not be supported. Proposals that may have significant adverse impacts on licensed disposal sites must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant. If it is not possible to mitigate the significant adverse impacts, proposals must state the case for proceeding.",
+          "consideration": [
+            "The works are not near any licensed disposal site. No material will be disposed of at sea."
+          ]
+        },
+        {
+          "code": "SW-INF-1",
+          "topic": "Infrastructure",
+          "label": "South West Infrastructure 1 (SW-INF-1)",
+          "policyInfo": "Proposals for appropriate marine infrastructure which facilitates land-based activities, or land-based infrastructure which facilitates marine activities (including the diversification or regeneration of sustainable marine industries), should be supported.",
+          "consideration": [
+            "The outfall takes surface water from about 300 homes and the town centre streets in Bude. If it is not repaired, the pipe could fail and the streets behind the beach could flood in heavy rain."
+          ]
+        },
+        {
+          "code": "SW-PS-1",
+          "topic": "Ports, harbours and shipping",
+          "label": "South West Ports, harbours and shipping 1 (SW-PS-1)",
+          "policyInfo": "In line with the National Policy Statement for Ports, sustainable port and harbour development should be supported. Only proposals demonstrating compatibility with current port and harbour activities will be supported. Proposals within statutory harbour authority areas or their approaches that detrimentally and materially affect safety of navigation, or the compliance by statutory harbour authorities with the Open Port Duty or the Port Marine Safety Code, will not be authorised unless there are exceptional circumstances. Proposals that may have a significant adverse impact upon future opportunity for sustainable expansion of port and harbour activities, must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant. If it is not possible to mitigate significant adverse impacts, proposals should state the case for proceeding.",
+          "consideration": [
+            "The outfall is inside the Bude Harbour area but away from the navigation channel in the River Neet. The harbour master has agreed the dates and the use of the Summerleaze slipway for plant."
+          ]
+        },
+        {
+          "code": "SW-REN-1",
+          "topic": "Renewables",
+          "label": "South West Renewables 1 (SW-REN-1)",
+          "policyInfo": "Proposals that enable the provision of renewable energy technologies and associated supply chains, will be supported.",
+          "consideration": [
+            "Not relevant. The works do not involve renewable energy."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Environmental",
+      "policies": [
+        {
+          "code": "SW-AIR-1",
+          "topic": "Air quality",
+          "label": "South West Air quality 1 (SW-AIR-1)",
+          "policyInfo": "Proposals must assess their direct and indirect impacts upon local air quality and emissions of greenhouse gases. Proposals that are likely to result in increased air pollution or increased emissions of greenhouse gases must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - air pollution and/or greenhouse gas emissions, in line with current national and local air quality objectives and legal requirements.",
+          "consideration": [
+            "One 5 tonne excavator and a small dumper will be on the beach for about 3 weeks, only at low tide. Engines are turned off when not in use. There will be no lasting effect on air quality."
+          ]
+        },
+        {
+          "code": "SW-BIO-1",
+          "topic": "Biodiversity",
+          "label": "South West Biodiversity 1 (SW-BIO-1)",
+          "policyInfo": "Proposals that enhance the distribution of priority habitats and priority species will be supported. Proposals that may have significant adverse impacts on the distribution of priority habitats and priority species must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant d) compensate for significant adverse impacts that cannot be mitigated.",
+          "consideration": [
+            "Our intertidal survey found no priority habitats within 50 metres of the works. The rocky reef at Barrel Rock, about 150 metres away, will not be affected. See the survey report for details."
+          ]
+        },
+        {
+          "code": "SW-BIO-2",
+          "topic": "Biodiversity",
+          "label": "South West Biodiversity 2 (SW-BIO-2)",
+          "policyInfo": "Proposals that enhance or facilitate native species or habitat adaptation or connectivity, or native species migration, will be supported. Proposals that may cause significant adverse impacts on native species or habitat adaptation or connectivity, or native species migration, must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant d) compensate for significant adverse impacts that cannot be mitigated.",
+          "consideration": [
+            "The works are on the open beach and leave the shape of the outfall unchanged, so species can move along the shore as they do now."
+          ]
+        },
+        {
+          "code": "SW-BIO-3",
+          "topic": "Biodiversity",
+          "label": "South West Biodiversity 3 (SW-BIO-3)",
+          "policyInfo": "Proposals that conserve, restore or enhance coastal habitats, where important in their own right and/or for ecosystem functioning and provision of ecosystem services, will be supported. Proposals must take account of the space required for coastal habitats, where important in their own right and/or for ecosystem functioning and provision of ecosystem services, and demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate d) compensate for - net habitat loss.",
+          "consideration": [
+            "The works are on sand that is moved by every tide. No rocky shore, sand dune or other coastal habitat will be lost. Plant will stay on the sand and keep off the rocks."
+          ]
+        },
+        {
+          "code": "SW-DIST-1",
+          "topic": "Disturbance",
+          "label": "South West Disturbance 1 (SW-DIST-1)",
+          "policyInfo": "Proposals that may have significant adverse impacts on highly mobile species through disturbance or displacement must demonstrate that they will, in order of preference: avoid minimise mitigate - adverse impacts so they are no longer significant.",
+          "consideration": [
+            "Work is limited to low tide on weekdays, for about 3 weeks. Grey seals are sometimes seen off Bude, but not hauled out on Summerleaze Beach. Turnstones and oystercatchers feed along the tideline, and there is plenty of other beach nearby for them to use while we are working."
+          ]
+        },
+        {
+          "code": "SW-INNS-1",
+          "topic": "Invasive non-native species",
+          "label": "South West Invasive non-native species 1 (SW-INNS-1)",
+          "policyInfo": "Proposals that reduce the risk of introduction and/or spread of invasive non-native species should be supported. Proposals must put in place appropriate measures to avoid or minimise significant adverse impacts that would arise through the introduction and transport of invasive non-native species, particularly when: 1) moving equipment, boats or livestock (for example fish or shellfish) from one water body to another 2) introducing structures suitable for settlement of invasive non-native species, or the spread of invasive non-native species known to exist in the area.",
+          "consideration": [
+            "The excavator and dumper will be pressure washed before they arrive and checked for mud and plant material. They will not be used in any other water body during the works."
+          ]
+        },
+        {
+          "code": "SW-ML-2",
+          "topic": "Marine litter",
+          "label": "South West Marine litter 2 (SW-ML-2)",
+          "policyInfo": "Proposals that facilitate waste re-use or recycling to reduce or remove marine litter will be supported. Proposals that could potentially increase the amount of marine litter in the marine plan areas must include measures to, in order of preference: a) avoid b) minimise c) mitigate - waste entering the marine environment.",
+          "consideration": [
+            "All broken concrete will be taken off the beach on the same tide and crushed for recycling at a local depot. Old pipe joints and shuttering timber will be taken away for recycling. Nothing will be left on the beach between tides."
+          ]
+        },
+        {
+          "code": "SW-MPA-1",
+          "topic": "Marine protected areas",
+          "label": "South West Marine protected areas 1 (SW-MPA-1)",
+          "policyInfo": "Proposals that support the objectives of marine protected areas and the ecological coherence of the marine protected area network will be supported. Proposals that may have adverse impacts on the objectives of marine protected areas must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts, with due regard given to statutory advice on an ecologically coherent network.",
+          "consideration": [
+            "The works are inside the Hartland Point to Tintagel Marine Conservation Zone. Its protected features nearby are intertidal rock and subtidal rock, which the works avoid. The works are short and on sand, so they will not affect the conservation objectives. See the survey report for details."
+          ]
+        },
+        {
+          "code": "SW-UWN-1",
+          "topic": "Underwater noise",
+          "label": "South West Underwater noise 1 (SW-UWN-1)",
+          "policyInfo": "Proposals that result in the generation of impulsive sound must contribute data to the UK Marine Noise Registry as per any currently agreed requirements. Public authorities must take account of any currently agreed targets under the Marine Strategy Part One Descriptor 11.",
+          "consideration": [
+            "No piling or other impulsive sound is involved. The breaker is only used in the dry at low tide, so no sound goes into the water."
+          ]
+        },
+        {
+          "code": "SW-UWN-2",
+          "topic": "Underwater noise",
+          "label": "South West Underwater noise 2 (SW-UWN-2)",
+          "policyInfo": "Proposals that result in the generation of impulsive or non-impulsive noise must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts on highly mobile species so they are no longer significant. If it is not possible to mitigate significant adverse impacts, proposals must state the case for proceeding.",
+          "consideration": [
+            "All work is in the dry at low tide, so there will be no underwater noise."
+          ]
+        },
+        {
+          "code": "SW-WQ-1",
+          "topic": "Water quality",
+          "label": "South West Water quality 1 (SW-WQ-1)",
+          "policyInfo": "Proposals that protect, enhance and restore water quality will be supported. Proposals that cause deterioration of water quality must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - deterioration of water quality in the marine environment.",
+          "consideration": [
+            "Concrete will only be poured in the dry and left to set inside shuttering before the tide comes in. Quick-setting marine concrete will be used. Plant will be refuelled off the beach, and spill kits kept on site. Summerleaze is a designated bathing water. The works are outside the bathing season, which starts on 15 May."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Social",
+      "policies": [
+        {
+          "code": "SW-ACC-1",
+          "topic": "Access",
+          "label": "South West Access 1 (SW-ACC-1)",
+          "policyInfo": "Proposals demonstrating appropriate enhanced and inclusive public access to and within the marine area, including the provision of services for tourism and recreation activities, will be supported. Proposals that may have significant adverse impacts on public access should demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant.",
+          "consideration": [
+            "The beach stays open. Only the working area at the end of the outfall is fenced off, and a marshal will walk plant up and down the slipway. The South West Coast Path is not affected."
+          ]
+        },
+        {
+          "code": "SW-EMP-1",
+          "topic": "Employment",
+          "label": "South West Employment 1 (SW-EMP-1)",
+          "policyInfo": "Proposals that result in a net increase in marine-related employment will be supported, particularly where they meet one or more of the following: 1) are aligned with local skills strategies and support the skills available 2) create a diversity of opportunities 3) create employment in locations identified as the most deprived 4) implement new technologies - in, and adjacent to, the south west marine plan areas.",
+          "consideration": [
+            "The works will be done by a Bude based contractor. They support existing local jobs rather than creating new ones."
+          ]
+        },
+        {
+          "code": "SW-FISH-1",
+          "topic": "Fisheries",
+          "label": "South West Fisheries 1 (SW-FISH-1)",
+          "policyInfo": "Proposals that support a sustainable fishing industry, including the industry’s diversification, should be supported.",
+          "consideration": [
+            "The works do not involve the fishing industry."
+          ]
+        },
+        {
+          "code": "SW-FISH-2",
+          "topic": "Fisheries",
+          "label": "South West Fisheries 2 (SW-FISH-2)",
+          "policyInfo": "Proposals that enhance access for fishing activities should be supported. Proposals that may have significant adverse impacts on access for fishing activities must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant. If it is not possible to mitigate significant adverse impacts, proposals should state the case for proceeding.",
+          "consideration": [
+            "Two small boats that fish for crab and lobster launch from the harbour. The slipway they use stays open, and the works will not stop them reaching the sea."
+          ]
+        },
+        {
+          "code": "SW-FISH-3",
+          "topic": "Fisheries",
+          "label": "South West Fisheries 3 (SW-FISH-3)",
+          "policyInfo": "Proposals that enhance essential fish habitat, including spawning, nursery and feeding grounds, and migratory routes, should be supported. Proposals that may have significant adverse impacts on essential fish habitat, including spawning, nursery and feeding grounds, and migratory routes, must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant.",
+          "consideration": [
+            "The works are on open sand at low tide. There are no known spawning or nursery grounds at the outfall. The River Neet has sea trout, but the works are on the beach and will not affect the river."
+          ]
+        },
+        {
+          "code": "SW-HER-1",
+          "topic": "Heritage assets",
+          "label": "South West Heritage assets 1 (SW-HER-1)",
+          "policyInfo": "Proposals that demonstrate they will conserve and enhance the significance of heritage assets will be supported. Where proposals may cause harm to the significance of heritage assets, proponents must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - any harm to the significance of heritage assets. If it is not possible to mitigate, then public benefits for proceeding with the proposal must outweigh the harm to the significance of heritage assets.",
+          "consideration": [
+            "The Bude Canal sea lock and the breakwater, both listed, are near the works. Plant will not use the lock or the breakwater, and the site compound will be on the car park, not next to the lock. Our desk study found no known wrecks at the outfall. Any finds will be reported under the Protocol for Archaeological Discoveries."
+          ]
+        },
+        {
+          "code": "SW-SOC-1",
+          "topic": "Knowledge, understanding, appreciation and enjoyment",
+          "label": "South West Knowledge, understanding, appreciation and enjoyment 1 (SW-SOC-1)",
+          "policyInfo": "Those bringing forward proposals should consider and demonstrate how their development shall enhance public knowledge, understanding, appreciation and enjoyment of the marine environment as part of (the design of) the proposal.",
+          "consideration": [
+            "A notice will go up at the top of the slipway and on the Sea Pool noticeboard to explain the works and why the outfall needs repairing."
+          ]
+        },
+        {
+          "code": "SW-SCP-1",
+          "topic": "Seascape and landscape",
+          "label": "South West Seascape and landscape 1 (SW-SCP-1)",
+          "policyInfo": "Proposals should ensure they are compatible with their surroundings and should not have a significant adverse impact on the character and visual resource of the seascape and landscape of the area. The location, scale and design of proposals should take account of the character, quality and distinctiveness of the seascape and landscape. Proposals that may have a significant adverse impact on the seascape and landscape of the area should demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant. If it is not possible to mitigate, the public benefits for proceeding with the proposal must outweigh significant adverse impacts to the seascape and landscape of the area. Proposals within or relatively close to nationally designated areas should have regard to the specific statutory purposes of the designated area. Great weight should be given to conserving and enhancing landscape and scenic beauty in National Parks and Areas of Outstanding Natural Beauty.",
+          "consideration": [
+            "The new surround is the same size and shape as the old one and will look the same from the beach and the coast path. The broken concrete and exposed steel there now will be removed."
+          ]
+        },
+        {
+          "code": "SW-TR-1",
+          "topic": "Tourism and recreation",
+          "label": "South West Tourism and recreation 1 (SW-TR-1)",
+          "policyInfo": "Proposals that promote or facilitate sustainable tourism and recreation activities, or that create appropriate opportunities to expand or diversify the current use of facilities, should be supported. Proposals that may have significant adverse impacts on tourism and recreation activities must demonstrate that they will, in order of preference: a) avoid b) minimise c) mitigate - adverse impacts so they are no longer significant.",
+          "consideration": [
+            "Summerleaze is Bude’s main beach. Working in March and early April avoids the summer season and the Easter school holidays, and makes the beach safer for visitors by removing broken concrete and exposed steel."
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "filename": "bude-outfall-intertidal-survey.pdf",
+      "type": "Ecological Assessment",
+      "policies": [
+        {
+          "code": "SW-BIO-1",
+          "location": "Section 3, pages 5 to 9"
+        },
+        {
+          "code": "SW-MPA-1",
+          "location": "Section 4, pages 10 to 13"
+        }
+      ]
+    },
+    {
+      "filename": "bude-outfall-heritage-desk-study.pdf",
+      "type": "Heritage Assessment",
+      "policies": [
+        {
+          "code": "SW-HER-1",
+          "location": "Section 2, pages 3 to 8"
+        }
+      ]
+    }
+  ]
+}

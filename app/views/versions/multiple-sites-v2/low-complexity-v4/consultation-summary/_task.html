@@ -1,0 +1,63 @@
+{% extends "../../layouts/low-complexity-v4.html" %}
+
+{% from "moj/components/sub-navigation/macro.njk" import mojSubNavigation %}
+
+{#
+  The pages of the Respond to the consultation summary task: Summary,
+  Organisations and Public comments,
+  with MOJ sub navigation between them. The form is on Summary, under the
+  summary. Everything is passed in by
+  low-complexity-v4-consultation-summary.js.
+
+  Each page sets pageHeading (its h2, also used in the page title) and
+  fills in the taskContent block from its _*-content.html include, which
+  the tabs version (tabs.html) uses too. Summary also fills in the
+  aboveHeading block, for its error summary and Your draft has been saved
+  banner.
+#}
+
+{% block header %}
+{% from "versions/multiple-sites-v2/low-complexity-v4/includes/service-navigation.html" import lcmlV4Header with context %}
+{{ lcmlV4Header() }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% include "../../includes/phase-banner.html" %}
+    {% if data['organisation-name'] %}
+        {% include "../../includes/organisation-switcher.html" %}
+    {% endif %}
+    <a class="govuk-back-link govuk-link--no-visited-state" href="{{ backHref or applicationPath }}">Back</a>
+{% endblock %}
+
+{% block pageTitle %}
+    {% if errors.comment or errors.comments %}Error: {% endif %}{{ pageHeading }} – Consultation summary - Get permission for marine work
+{% endblock %}
+
+
+{% block content %}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+        {% block aboveHeading %}{% endblock %}
+        <span class="govuk-caption-l" id="top">{{ application.reference }} – {{ application.applicationName }}</span>
+        <h1 class="govuk-heading-l">Consultation summary</h1>
+
+        {{ mojSubNavigation({
+            label: "Consultation summary sections",
+            items: pages
+        }) }}
+    </div>
+</div>
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        {% block taskContent %}{% endblock %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+    {{ super() }}
+    {% include "./_version-switcher.html" %}
+{% endblock %}

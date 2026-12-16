@@ -291,6 +291,34 @@ Submissions
 				</tr>
 				{% endif %}
 
+				{# Bude outfall pipe repair: the consultation summary journey, the same
+				   case as in MAS. Only once its consultation summary has been opened –
+				   see bude-active in low-complexity-v4-consultation-summary.js, which
+				   also works out the status. Withdraw goes nowhere. #}
+				{% if data['bude-active'] %}
+				<tr class="govuk-table__row" data-creator="kerenza-hocking" data-project-name="Bude outfall pipe repair" data-type="Marine licence application" data-reference="MLA-10016" data-status="{{ data['bude-status'] }}" id="project-bude">
+					<th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Bude outfall pipe repair</th>
+					<td class="govuk-table__cell">Marine licence application</td>
+					<td class="govuk-table__cell" data-sort-value="MLA-10016">MLA/2026/10016</td>
+					<td class="govuk-table__cell" data-sort-value="{{ data['bude-status-sort'] }}">
+						{{ govukTag({
+							text: data['bude-status'],
+							classes: {
+								'Consultation': 'govuk-tag--purple',
+								'Action required': 'govuk-tag--red'
+							}[data['bude-status']]
+						}) }}
+					</td>
+					<td class="govuk-table__cell" data-sort-value="{{ data['bude-submitted-offset'] | daysFromTodaySort }}">{{ data['bude-submitted-offset'] | daysFromToday }}</td>
+					{% if isOrganisation %}
+					<td class="govuk-table__cell">Kerenza Hocking</td>
+					{% endif %}
+					<td class="govuk-table__cell">
+						<a href="view-details/bude-outfall-pipe-repair" class="govuk-link--no-visited-state govuk-!-margin-right-4">View details</a> <a href="#" class="govuk-link--no-visited-state">Withdraw</a>
+					</td>
+				</tr>
+				{% endif %}
+
 				{# Dart estuary navigation buoy replacement: opens the split View
 				   details page for applicants. Withdraw goes nowhere. #}
 				<tr class="govuk-table__row" data-creator="jon-doe" data-project-name="Dart estuary navigation buoy replacement" data-type="Marine licence application" data-reference="MLA-10029" data-status="Consultation" id="project-dart">

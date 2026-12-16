@@ -1,0 +1,18 @@
+{% extends "./_task.html" %}
+
+{#
+  Every organisation's response on one page, in full, as MAS holds it, in
+  the same order as the Consultee responses grid in MAS. On this page links
+  down to each, with a Back to top link after each, as on the application's
+  Marine plan policies page.
+
+  Any that did not respond by the consultee closing date are listed under
+  Did not respond (Natural England on Bude). Organisations that were only told about
+  the application, and not asked for advice, are listed last.
+#}
+
+{% set pageHeading = "Responses from organisations" %}
+
+{% block taskContent %}
+{% include "./_organisations-content.html" %}
+{% endblock %}
