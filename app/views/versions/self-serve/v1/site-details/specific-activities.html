@@ -1,0 +1,85 @@
+
+{% extends "../../layouts/low-complexity-v4.html" %}
+
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageHeading = "Which specific activities will take place at this site?" %}
+
+{% block pageTitle %}
+  {% if selectionError %}Error: {% endif %}
+  {{ pageHeading }} - Get permission for marine work
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "../../includes/phase-banner.html" %}
+
+  {% if data['organisation-name'] %}
+    {% include "../../includes/organisation-switcher.html" %}
+  {% endif %}
+
+  <a class="govuk-back-link" href="review-site-details#site-{{ siteNumber }}-activity-1">Back</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if selectionError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select at least one specific activity",
+            href: "#site-specific-activities"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form action="specific-activities-router" method="post" novalidate>
+
+      <input type="hidden" name="site-number" value="{{ siteNumber }}">
+
+      <span class="govuk-caption-l">
+        Site {{ siteNumber }}{% if siteName %}: {{ siteName }}{% endif %}
+      </span>
+
+      {{ govukCheckboxes({
+        idPrefix: "site-specific-activities",
+        name: "site-specific-activities",
+        fieldset: {
+          legend: {
+            text: pageHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select all that apply."
+        },
+        items: activityItems,
+        errorMessage: {
+          text: "Select at least one specific activity"
+        } if selectionError else null
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+        <a class="govuk-link govuk-link--no-visited-state"
+           href="review-site-details#site-{{ siteNumber }}-activity-1">
+          Cancel
+        </a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -106,13 +106,19 @@ const section = "v1/entitycheck";
     }
     
     // Branch based on selection
-    if (whoIsFor === 'myself') {
-      res.redirect('sign-in');
-    } else if (whoIsFor === 'business') {
-      res.redirect('check-you-are-set-up-to-apply-for-your-organisation');
-    } else if (whoIsFor === 'client') {
-      res.redirect('check-you-are-set-up-to-apply-for-your-client');
-    }
+  if (whoIsFor === 'myself') {
+  delete req.session.data['user_type'];
+  delete req.session.data['organisation-name'];
+  res.redirect('sign-in');
+} else if (whoIsFor === 'business') {
+  req.session.data['user_type'] = 'organisation';
+  delete req.session.data['organisation-name'];
+  res.redirect('check-you-are-set-up-to-apply-for-your-organisation');
+} else if (whoIsFor === 'client') {
+  req.session.data['user_type'] = 'agent';
+  delete req.session.data['organisation-name'];
+  res.redirect('check-you-are-set-up-to-apply-for-your-client');
+}
   });
 
   ///////////////////////////////////////////
