@@ -1,0 +1,61 @@
+{% extends "../layouts/low-complexity-v4.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Pay for your marine licence - Get permission for marine work
+{% endblock %}
+
+{% block beforeContent %}
+
+  {% include "../includes/phase-banner.html" %}
+
+  {% if data['organisation-name'] %}
+    {% include "../includes/organisation-switcher.html" %}
+  {% endif %}
+
+  <a href="declaration" class="govuk-back-link">Back</a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">
+      {{ data['low-complexity-project-name-text-input'] }}
+    </span>
+
+    <h1 class="govuk-heading-l">
+      Pay for your marine licence
+    </h1>
+
+    <p class="govuk-body govuk-!-margin-bottom-2">
+      Marine licence application fee
+    </p>
+
+    <p class="govuk-heading-xl govuk-!-margin-bottom-6">
+      £50.00
+    </p>
+
+    <p class="govuk-body">
+      You can pay using a personal or business debit or credit card through GOV.UK Pay.
+    </p>
+
+    <p class="govuk-body">
+    Your marine licence will be issued automatically once your payment is successful.
+    </p>
+
+    <p class="govuk-body">
+If you are not ready to pay, you can leave and return to your saved application.    </p>
+
+    {{ govukButton({
+      text: "Continue to payment",
+      href: "https://products.payments.service.gov.uk/pay/f92b6a04d4dc4c9bb335cb48df1e1802"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

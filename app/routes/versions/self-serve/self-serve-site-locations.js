@@ -45,7 +45,7 @@ const subsection = "site-details";
     'low-complexity-site-name', 'low-complexity-site-name-completed',
     'low-complexity-file-type', 'hasUploadedSiteFile',
     'low-complexity-site-location-change-count',
-    'low-complexity-file-upload-activities', ...ACTIVITY_DATA_KEYS
+    'low-complexity-file-upload-activities', 'self-serve-specific-activities', ...ACTIVITY_DATA_KEYS
   ];
   const siteBase = `/versions/${version}/${section}/${subsection}`;
   function sitesFor(session) {
@@ -74,17 +74,18 @@ const subsection = "site-details";
     Object.assign(d, JSON.parse(JSON.stringify(site.values)));
     d['self-serve-active-site'] = site.number;
   }
-  function siteComplete(site) {
+  function siteComplete(site, allowed) {
     const v = site.values;
     const a = (v['low-complexity-file-upload-activities'] || [])[0] || {};
-    return Boolean(v.hasUploadedSiteFile && v['low-complexity-site-name-completed'] &&
+    const selected = v['self-serve-specific-activities'];
+    return Boolean(Array.isArray(selected) && selected.length && selected.every(x => allowed.includes(x)) && v.hasUploadedSiteFile && v['low-complexity-site-name-completed'] &&
       v['low-complexity-site-name'] && a['low-complexity-activity-description-completed'] &&
       a['low-complexity-activity-description']);
   }
   function reviewComplete(session) {
     const a = session.data['self-serve-iat-activity'];
     const sites = sitesFor(session);
-    return Boolean(a && a.type && a.category && sites.length && sites.every(siteComplete));
+    return Boolean(a && a.type && a.category && sites.length && sites.every(site => siteComplete(site, a.specificActivities || [])));
   }
   router.get(`${siteBase}/add-another-site`, function(req, res) {
     saveSite(req.session);
@@ -105,6 +106,48 @@ const subsection = "site-details";
     const suffix = req.query.page === 'load-activity' ? '?activity=1&page=activity-description' : '';
     res.redirect(`${siteBase}/${req.query.page}${suffix}`);
   });
+  // Select specific activities independently for each file-upload site.
+  function renderSpecificActivities(req, res, site, selected, error) {
+    const allowed = req.session.data['self-serve-iat-activity']?.specificActivities || [];
+    res.render(`versions/${version}/${section}/${subsection}/specific-activities`, {
+      siteNumber: site.number,
+      siteName: site.values['low-complexity-site-name'],
+      activityItems: allowed.map(value => ({ value, text: value, checked: selected.includes(value) })),
+      selectionError: error
+    });
+  }
+
+  router.get(`${siteBase}/specific-activities`, function(req, res) {
+    saveSite(req.session);
+    const site = sitesFor(req.session).find(s => s.number === Number(req.query.site));
+    if (!site) return res.redirect(`${siteBase}/review-site-details`);
+    renderSpecificActivities(req, res, site, site.values['self-serve-specific-activities'] || [], false);
+  });
+
+  router.post(`${siteBase}/specific-activities-router`, function(req, res) {
+    const d = req.session.data;
+    const site = sitesFor(req.session).find(s => s.number === Number(req.body['site-number']));
+    if (!site) return res.redirect(`${siteBase}/review-site-details`);
+    const allowed = d['self-serve-iat-activity']?.specificActivities || [];
+    const raw = req.body['site-specific-activities'];
+
+const submitted = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+  .filter(value => value && value !== '_unchecked');
+
+const selected = allowed.filter(value => submitted.includes(value));
+
+if (!selected.length || submitted.some(value => !allowed.includes(value))) {
+  return renderSpecificActivities(req, res, site, selected, true);
+}
+    saveSite(req.session);
+    site.values['self-serve-specific-activities'] = selected;
+    if (d['self-serve-active-site'] === site.number) {
+      d['self-serve-specific-activities'] = selected;
+    }
+    delete d['site-details-confirmed-complete'];
+    res.redirect(`${siteBase}/review-site-details#site-${site.number}-activity-1`);
+  });
+
   // ==============================================================================================
   // File upload multi-activity helpers
   // ==============================================================================================
@@ -405,7 +448,7 @@ router.post(`${siteBase}/upload-file-router`, function (req, res) {
     console.log('[self-serve] Site completion:', {
       complete,
       iatComplete: Boolean(d['self-serve-iat-activity']?.type && d['self-serve-iat-activity']?.category),
-      sites: sitesFor(req.session).map(site => ({ number: site.number, complete: siteComplete(site), uploaded: Boolean(site.values.hasUploadedSiteFile) }))
+      sites: sitesFor(req.session).map(site => ({ number: site.number, complete: siteComplete(site, d['self-serve-iat-activity']?.specificActivities || []), uploaded: Boolean(site.values.hasUploadedSiteFile) }))
     });
     const fromCheck = d['camefromcheckanswers'] === 'true';
     d['camefromcheckanswers'] = false;
@@ -1160,6 +1203,7 @@ router.post(`${siteBase}/upload-file-router`, function (req, res) {
   router.post(`/versions/${version}/${section}/${subsection}/delete-all-sites-router`, function (req, res) {
     delete req.session.data['self-serve-sites'];
     delete req.session.data['self-serve-active-site'];
+    delete req.session.data['self-serve-specific-activities'];
     // Clear all site details data
 
     // File upload journey data

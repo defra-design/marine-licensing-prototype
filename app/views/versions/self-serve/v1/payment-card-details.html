@@ -1,0 +1,274 @@
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+
+{% block pageTitle %}
+  Enter payment details - GOV.UK Pay
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+
+<style>
+  .pay-summary {
+    background: #f3f2f1;
+    border-top: 5px solid #1d70b8;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .pay-wallet,
+  .pay-wallet:link,
+  .pay-wallet:visited,
+  .pay-wallet:hover {
+    display: block;
+    background: #000;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .pay-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+  }
+
+  .pay-divider::before,
+  .pay-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #b1b4b6;
+  }
+</style>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Enter payment details
+    </h1>
+
+    <div class="pay-summary">
+      <p class="govuk-body">
+        Marine licence application fee
+      </p>
+
+      <p class="govuk-body govuk-!-margin-bottom-1">
+        Total amount:
+      </p>
+
+      <p class="govuk-heading-l govuk-!-margin-bottom-0">
+        £50.00
+      </p>
+    </div>
+
+    <h2 class="govuk-heading-m">
+      Pay with Apple Pay
+    </h2>
+
+    <a href="payment-confirmation" class="pay-wallet">
+       Pay
+    </a>
+
+    <h2 class="govuk-heading-m">
+      Pay with Google Pay
+    </h2>
+
+    <a href="payment-confirmation" class="pay-wallet">
+      Google Pay
+    </a>
+
+    <div class="pay-divider govuk-body">
+      or
+    </div>
+
+    <h2 class="govuk-heading-m">
+      Enter card details
+    </h2>
+
+    {{ govukInput({
+      label: {
+        text: "Card number"
+      },
+      id: "mock-card-number",
+      name: "mock-card-number",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukDateInput({
+      id: "mock-expiry",
+      fieldset: {
+        legend: {
+          text: "Expiry date"
+        }
+      },
+      hint: {
+        text: "For example, 10/28"
+      },
+      items: [
+        {
+          name: "month",
+          label: "Month",
+          classes: "govuk-input--width-2",
+          attributes: {
+            readonly: "readonly"
+          }
+        },
+        {
+          name: "year",
+          label: "Year",
+          classes: "govuk-input--width-2",
+          attributes: {
+            readonly: "readonly"
+          }
+        }
+      ]
+    }) }}
+
+    {{ govukInput({
+      label: {
+        text: "Name on card"
+      },
+      id: "mock-cardholder",
+      name: "mock-cardholder",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukInput({
+      label: {
+        text: "Card security code"
+      },
+      hint: {
+        text: "The last 3 digits on the back of the card"
+      },
+      id: "mock-security-code",
+      name: "mock-security-code",
+      classes: "govuk-input--width-4",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    <h2 class="govuk-heading-m">
+      Billing address
+    </h2>
+
+    <p class="govuk-hint">
+      This is the address associated with the card
+    </p>
+
+    {{ govukInput({
+      label: {
+        text: "Address line 1"
+      },
+      id: "mock-address-line-1",
+      name: "mock-address-line-1",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukInput({
+      label: {
+        text: "Address line 2 (optional)"
+      },
+      id: "mock-address-line-2",
+      name: "mock-address-line-2",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukInput({
+      label: {
+        text: "Town or city"
+      },
+      id: "mock-city",
+      name: "mock-city",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukInput({
+      label: {
+        text: "Postcode"
+      },
+      id: "mock-postcode",
+      name: "mock-postcode",
+      classes: "govuk-input--width-10",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukSelect({
+      id: "mock-country",
+      name: "mock-country",
+      label: {
+        text: "Country or territory"
+      },
+      items: [
+        {
+          value: "GB",
+          text: "United Kingdom",
+          selected: true
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">
+      Contact details
+    </h2>
+
+    {{ govukInput({
+      label: {
+        text: "Email"
+      },
+      hint: {
+        text: "We’ll send your payment confirmation here"
+      },
+      id: "mock-email",
+      name: "mock-email",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    {{ govukButton({
+      text: "Continue",
+      href: "payment-confirmation"
+    }) }}
+
+    <p class="govuk-body">
+      <a href="payment" class="govuk-link">
+        Cancel payment
+      </a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

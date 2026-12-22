@@ -171,4 +171,15 @@ router.post('/versions/self-serve/v1/project-details/start-and-end-dates-router'
   }
 });
 
+
+
+// Declaration router
+router.post('/versions/self-serve/v1/declaration-router', function (req, res) {
+
+  req.session.data['self-serve-declaration-confirmed'] = true;
+
+  res.redirect('/versions/self-serve/v1/payment');
+
+});
+
 };

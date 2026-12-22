@@ -231,29 +231,41 @@ Review site details
 
                     <!-- Specific activities from IAT -->
 
-                    {% if iatActivity and iatActivity.specificActivities and iatActivity.specificActivities.length > 0 %}
+                {% set selectedActivities = site.values['self-serve-specific-activities'] or [] %}
 
-                        <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+<div class="govuk-summary-list__row">
+  <dt class="govuk-summary-list__key">
+    Specific activities
+  </dt>
 
-                            <dt class="govuk-summary-list__key">
-                                Specific activities
-                            </dt>
+  <dd class="govuk-summary-list__value">
+    {% if selectedActivities.length %}
+      <ul class="govuk-list govuk-list--bullet">
+        {% for specificActivity in selectedActivities %}
+          <li>{{ specificActivity }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <strong class="govuk-tag govuk-tag--red">
+        Incomplete
+      </strong>
+    {% endif %}
+  </dd>
 
-                            <dd class="govuk-summary-list__value">
-
-                                <ul class="govuk-list govuk-list--bullet">
-
-                                    {% for activity in iatActivity.specificActivities %}
-                                        <li>{{ activity }}</li>
-                                    {% endfor %}
-
-                                </ul>
-
-                            </dd>
-
-                        </div>
-
-                    {% endif %}
+  <dd class="govuk-summary-list__actions">
+    <a class="govuk-link"
+       href="specific-activities?site={{ site.number }}">
+      {% if selectedActivities.length %}
+        Change
+      {% else %}
+        Add
+      {% endif %}
+      <span class="govuk-visually-hidden">
+        specific activities for site {{ site.number }}
+      </span>
+    </a>
+  </dd>
+</div>
 
                     <!-- Activity description -->
 
